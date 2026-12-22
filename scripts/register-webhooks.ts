@@ -1,6 +1,6 @@
 // Usage: npx tsx --env-file-if-exists=.env.local scripts/register-webhooks.ts <public url>
-import { registerWebhooks } from "../src/infra/bigcommerce/webhook-registration";
-import { readEnv } from "../src/infra/env";
+import { registerWebhooks } from "@/infra/bigcommerce/webhook-registration";
+import { readEnv } from "@/infra/env";
 
 async function main() {
   const [publicUrl] = process.argv.slice(2);

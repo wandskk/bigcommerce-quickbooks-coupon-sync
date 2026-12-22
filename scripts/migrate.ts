@@ -1,6 +1,6 @@
-import { PgDatabase } from "../src/infra/db/database";
-import { readSchema } from "../src/infra/db/read-schema";
-import { readEnv } from "../src/infra/env";
+import { PgDatabase } from "@/infra/db/database";
+import { readSchema } from "@/infra/db/read-schema";
+import { readEnv } from "@/infra/env";
 
 async function migrate(): Promise<void> {
   const database = PgDatabase.connect(readEnv("DATABASE_URL"));
