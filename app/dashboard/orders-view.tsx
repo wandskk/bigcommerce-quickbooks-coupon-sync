@@ -1,4 +1,5 @@
-import { DASHBOARD_LIMIT, type Dashboard, type DashboardRow } from "./view-model";
+import { ORDER_CONSTANTS } from "@/lib/constants/order";
+import type { Dashboard, DashboardRow } from "@/lib/types/dashboard.types";
 import styles from "./dashboard.module.css";
 
 type RetryAction = (data: FormData) => Promise<void>;
@@ -58,7 +59,7 @@ export function OrdersView({ dashboard, retry }: { dashboard: Dashboard | null; 
       </dl>
       <table className={styles.table}>
         <caption>
-          Up to {DASHBOARD_LIMIT} orders: failed and expired first, then the most recently updated. Totals count the
+          Up to {ORDER_CONSTANTS.dashboardLimit} orders: failed and expired first, then the most recently updated. Totals count the
           orders listed.
         </caption>
         <thead>

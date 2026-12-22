@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { APP_CONSTANTS } from "@/lib/constants/app";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Coupon sync",
-  description: "Demo dashboard: coupon codes of BigCommerce orders written to their QuickBooks documents.",
+  title: APP_CONSTANTS.name,
+  description: APP_CONSTANTS.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

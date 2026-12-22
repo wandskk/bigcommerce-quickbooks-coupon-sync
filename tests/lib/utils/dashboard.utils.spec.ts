@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { OrderSync, type OrderSyncProps, type OrderSyncStatus } from "@/lib/services/order/orderSync";
-import { buildDashboard } from "@/app/dashboard/view-model";
+import { buildDashboard } from "@/lib/utils/dashboard.utils";
 
 const now = new Date("2026-01-10T12:34:56.000Z");
 

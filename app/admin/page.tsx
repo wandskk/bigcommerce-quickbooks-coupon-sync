@@ -6,7 +6,7 @@ import { isAdmin } from "@/lib/helpers/admin.helpers";
 import { getQboTokens } from "@/lib/services/container";
 import { OrdersPanel } from "@/app/dashboard/orders-panel";
 import styles from "@/app/dashboard/dashboard.module.css";
-import { tryNow } from "./actions";
+import { tryNow } from "@/lib/actions/order/tryNow";
 
 export const metadata: Metadata = { title: "Admin | Coupon sync" };
 
