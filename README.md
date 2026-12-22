@@ -27,7 +27,9 @@ Leave at the dock
 [BC-COUPON: SAVE10, FREESHIP]
 ```
 
-The line goes to the document's memo. Text already there is kept. Items, discount, total and balance are not touched.
+The line goes to the document's memo. Text already there is kept. Items, discount, total and balance are not touched. This is the same invoice after the sync:
+
+![QuickBooks invoice memo with the coupon code SAVE10](docs/images/invoiceSynced.png)
 
 ## How it works
 
