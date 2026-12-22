@@ -2,6 +2,10 @@
   "name": "bigcommerce-quickbooks-coupon-sync",
   "version": "0.1.0",
   "private": true,
+  "description": "Writes BigCommerce coupon codes on the matching QuickBooks Online documents",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
