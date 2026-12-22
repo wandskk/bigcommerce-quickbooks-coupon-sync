@@ -9,10 +9,10 @@ interface OrderTotalsProps {
 const OrderTotals = ({ totals }: OrderTotalsProps) => {
   return (
     <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
-      {totals.map(({ status, count }) => (
+      {totals.map(({ status, label, count }) => (
         <Card key={status}>
           <dt>
-            <OrderStatusBadge status={status} />
+            <OrderStatusBadge status={status} label={label} />
           </dt>
           <dd className="mt-3 text-3xl font-semibold tabular-nums">{count}</dd>
         </Card>

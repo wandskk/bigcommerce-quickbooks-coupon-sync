@@ -50,7 +50,7 @@ const OrderRow = ({ row, retry }: { row: DashboardRow; retry?: RetryAction }) =>
     <TableRow>
       <TableRowHeader label="Order">{row.orderId}</TableRowHeader>
       <TableCell label="Status">
-        <OrderStatusBadge status={row.status} />
+        <OrderStatusBadge status={row.status} label={row.statusLabel} />
       </TableCell>
       <TableCell label="Coupons">{row.couponCodes || "-"}</TableCell>
       <TableCell label="Attempts">{row.attempts}</TableCell>
