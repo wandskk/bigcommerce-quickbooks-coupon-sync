@@ -31,7 +31,7 @@ const transitions: [string, (order: OrderSync) => void][] = [
   ["markSynced", (order) => order.markSynced(codes, document, later(100))],
   ["fail", (order) => order.fail("ORDER_NOT_FOUND", later(100))],
   ["hold", (order) => order.hold(later(100))],
-  ["releaseHold", (order) => order.releaseHold(later(100))],
+  ["interrupt", (order) => order.interrupt("TimeoutError", later(100))],
   ["registerAttempt", (order) => order.registerAttempt(later(100))],
 ];
 const finished: OrderSyncStatus[] = ["synced", "no_coupon", "expired", "failed"];
@@ -203,7 +203,7 @@ describe("OrderSync hold", () => {
   it("starts a new hold after a release", () => {
     const order = orderIn("received");
     order.hold(later(1));
-    order.releaseHold(later(80));
+    order.interrupt("TimeoutError", later(80));
     expect(order.toProps()).toMatchObject({ status: "received", heldSince: null });
 
     order.hold(later(81));

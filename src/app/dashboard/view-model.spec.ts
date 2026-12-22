@@ -61,6 +61,15 @@ describe("buildDashboard", () => {
     expect(rowOf({}).reason).toBeNull();
   });
 
+  it.each([
+    ["QBO_NOT_CONNECTED", "QuickBooks is not connected."],
+    ["QBO_RECONNECT_REQUIRED", "QuickBooks must be connected again."],
+    ["TimeoutError", "The last attempt failed. It will be tried again."],
+  ])("says %s on an order that is still open", (failureReason, words) => {
+    expect(rowOf({ status: "received", failureReason }).reason).toBe(words);
+    expect(rowOf({ status: "waiting_document", failureReason }).reason).toBe(words);
+  });
+
   it("says why an order expired", () => {
     expect(rowOf({ status: "expired" }).reason).toBe("No sales document appeared within 72 hours.");
   });

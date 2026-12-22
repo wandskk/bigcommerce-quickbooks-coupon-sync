@@ -1,6 +1,7 @@
 import { CouponMarker } from "../domain/coupon-marker.vo";
 import { DomainError } from "../domain/domain-error";
 import { OrderSync, type OrderSyncStatus } from "../domain/order-sync.entity";
+import { errorDetails } from "./error-details";
 import type { Clock, OrderSyncRepository, SalesDocuments, StoreOrders } from "./ports";
 
 // Incomplete, Cancelled and Declined: not a sale, at least not yet.
@@ -25,7 +26,7 @@ export class ReconcileOrder {
     } catch (error) {
       // A broken business rule will not fix itself; anything else is left for the caller to retry.
       if (!(error instanceof DomainError)) {
-        sync.releaseHold(now);
+        sync.interrupt(errorDetails(error).code, now);
         // Best effort: a failure to record the attempt must not hide the error that explains it.
         await this.orderSyncs.save(sync).catch(() => {});
         throw error;

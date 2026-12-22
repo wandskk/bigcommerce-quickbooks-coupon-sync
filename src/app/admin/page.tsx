@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { Suspense } from "react";
 import { errorDetails } from "@/application/error-details";
 import { isAdmin } from "@/infra/admin-auth";
-import { getQboConnections } from "@/infra/container";
+import { getQboTokens } from "@/infra/container";
 import { OrdersPanel } from "../dashboard/orders-panel";
 import styles from "../dashboard/dashboard.module.css";
 import { tryNow } from "./actions";
@@ -12,9 +12,14 @@ export const metadata: Metadata = { title: "Admin | Coupon sync" };
 
 async function readConnectionState(): Promise<string> {
   try {
-    return (await getQboConnections().read()) ? "connected" : "not connected";
+    // Asks for a token instead of looking for a row: a connection that can no longer renew is not one.
+    await getQboTokens().getAccess();
+    return "connected";
   } catch (error) {
-    console.error(JSON.stringify({ event: "qbo_state_failed", ...errorDetails(error) }));
+    const details = errorDetails(error);
+    if (details.code === "QBO_NOT_CONNECTED") return "not connected";
+    if (details.code === "QBO_RECONNECT_REQUIRED") return "disconnected, connect again";
+    console.error(JSON.stringify({ event: "qbo_state_failed", ...details }));
     return "unknown, it could not be read";
   }
 }

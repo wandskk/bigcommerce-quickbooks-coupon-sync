@@ -17,6 +17,11 @@ const DOCUMENT_LABELS: Record<DocumentType, string> = {
   SalesReceipt: "Sales receipt",
 };
 
+const INTERRUPTION_REASONS: Record<string, string> = {
+  QBO_NOT_CONNECTED: "QuickBooks is not connected.",
+  QBO_RECONNECT_REQUIRED: "QuickBooks must be connected again.",
+};
+
 const FAILURE_REASONS: Record<string, string> = {
   ORDER_NOT_FOUND: "The order was not found in the store.",
   MULTIPLE_DOCUMENTS: "More than one sales document matches this order.",
@@ -48,6 +53,7 @@ function reasonFor({ status, failureReason, heldSince }: OrderSyncProps): string
   if (heldSince) return "On hold: incomplete, cancelled or declined in the store.";
   if (status === "expired") return "No sales document appeared within 72 hours.";
   if (!failureReason) return null;
+  if (status !== "failed") return INTERRUPTION_REASONS[failureReason] ?? "The last attempt failed. It will be tried again.";
   // Some reasons end with the code of the service, as in "REASON:6000".
   return FAILURE_REASONS[failureReason.split(":")[0]] ?? "The order could not be processed.";
 }

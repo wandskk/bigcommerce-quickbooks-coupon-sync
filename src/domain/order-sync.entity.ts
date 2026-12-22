@@ -84,7 +84,12 @@ export class OrderSync {
   }
 
   registerAttempt(now: Date): void {
-    this.change(OPEN, now, { attempts: this.props.attempts + 1 });
+    this.change(OPEN, now, { attempts: this.props.attempts + 1, failureReason: null });
+  }
+
+  // The attempt broke before a conclusion: the order stays open, any hold no longer counts, and what stopped it is kept for whoever looks.
+  interrupt(reason: string, now: Date): void {
+    this.change(OPEN, now, { failureReason: reason, heldSince: null });
   }
 
   markNoCoupon(now: Date): void {
@@ -106,11 +111,6 @@ export class OrderSync {
       waitingSince: null,
       heldSince: this.props.heldSince ?? new Date(now),
     });
-  }
-
-  // The order may have changed since it was held, so what is known about it no longer counts.
-  releaseHold(now: Date): void {
-    this.change(OPEN, now, { heldSince: null });
   }
 
   markSynced(codes: string[], document: { id: string; type: DocumentType }, now: Date): void {

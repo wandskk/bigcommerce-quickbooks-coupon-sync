@@ -34,6 +34,8 @@ export const getQuickBooksOAuth = once(
     }),
 );
 
+export const getQboTokens = once(() => new AccessTokenProvider(getQboConnections(), getQuickBooksOAuth(), clock));
+
 export const getReconcileOrder = once(() => {
   const storeOrders = new BigCommerceOrders({
     storeHash: readEnv("BIGCOMMERCE_STORE_HASH"),
@@ -41,7 +43,7 @@ export const getReconcileOrder = once(() => {
   });
   const quickBooks = new QuickBooksClient({
     environment: readEnv("QBO_ENVIRONMENT"),
-    tokens: new AccessTokenProvider(getQboConnections(), getQuickBooksOAuth(), clock),
+    tokens: getQboTokens(),
   });
   const salesDocuments = new QuickBooksSalesDocuments(quickBooks, readEnv("QBO_DOC_NUMBER_PREFIX"));
   return new ReconcileOrder(getOrderSyncs(), storeOrders, salesDocuments, clock);

@@ -247,6 +247,16 @@ describe("ReconcileOrder", () => {
     expect(world.documents[0].note).toBe(MARKER);
   });
 
+  it("records why a run could not finish, until a run gets through", async () => {
+    world.failing = "find";
+    await expect(world.run()).rejects.toThrow("NETWORK_DOWN");
+    expect(world.record).toMatchObject({ status: "received", failureReason: "UNEXPECTED" });
+
+    world.failing = null;
+    await expect(world.run()).resolves.toBe("waiting_document");
+    expect(world.record?.failureReason).toBeNull();
+  });
+
   it("does not let a slow run expire an order that another run has synced", async () => {
     await world.run();
     world.now = new Date(start.getTime() + 72 * HOUR);
