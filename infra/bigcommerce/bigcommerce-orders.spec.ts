@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { BigCommerceError } from "./bigcommerce-api";
-import { BigCommerceOrders } from "./bigcommerce-orders";
+import { BigCommerceError } from "@/lib/services/bigcommerce/api";
+import { BigCommerceOrders } from "@/lib/services/bigcommerce/orders";
 import { fakeFetch } from "./fake-fetch.spec-helper";
 
 const ORDER = { id: 120, status_id: 11 };

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { OrderSync } from "@/domain/order-sync.entity";
+import { OrderSync } from "@/lib/services/order/orderSync";
 import { tryNow } from "./actions";
 
 const mocks = vi.hoisted(() => ({
@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("next/headers", () => ({ headers: mocks.headers }));
 vi.mock("next/cache", () => ({ refresh: mocks.refresh }));
-vi.mock("@/infra/container", () => ({
+vi.mock("@/lib/services/container", () => ({
   clock: { now: () => new Date() },
   getOrderSyncs: () => ({ findByOrderId: mocks.findByOrderId, save: mocks.save }),
   getReconcileOrder: () => ({ execute: mocks.execute }),

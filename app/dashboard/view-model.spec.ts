@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { OrderSync, type OrderSyncProps, type OrderSyncStatus } from "@/domain/order-sync.entity";
+import { OrderSync, type OrderSyncProps, type OrderSyncStatus } from "@/lib/services/order/orderSync";
 import { buildDashboard } from "./view-model";
 
 const now = new Date("2026-01-10T12:34:56.000Z");

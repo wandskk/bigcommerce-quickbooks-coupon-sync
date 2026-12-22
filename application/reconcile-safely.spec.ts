@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { DomainError } from "@/domain/domain-error";
-import { reconcileSafely } from "./reconcile-safely";
+import { DomainError } from "@/lib/services/order/domainError";
+import { reconcileSafely } from "@/lib/services/order/reconcileSafely";
 
 const failingWith = (error: unknown) => ({ execute: () => Promise.reject(error) });
 

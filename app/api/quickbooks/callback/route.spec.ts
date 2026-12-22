@@ -1,9 +1,9 @@
 import { NextRequest } from "next/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createTestDatabase, type TestDatabase } from "@/infra/db/test-database";
-import { QboConnectionStore } from "@/infra/db/qbo-connection.store";
-import { signState, STATE_COOKIE } from "@/infra/quickbooks/oauth-state";
-import { QuickBooksError } from "@/infra/quickbooks/quickbooks-error";
+import { QboConnectionStore } from "@/lib/services/quickbooks/connectionStore";
+import { signState, STATE_COOKIE } from "@/lib/services/quickbooks/oauthState";
+import { QuickBooksError } from "@/lib/services/quickbooks/quickbooksError";
 import { GET } from "./route";
 
 const app = vi.hoisted(() => ({
@@ -11,7 +11,7 @@ const app = vi.hoisted(() => ({
   exchangeCode: null as unknown,
 }));
 
-vi.mock("@/infra/container", () => ({
+vi.mock("@/lib/services/container", () => ({
   getQboConnections: () => app.connections,
   getQuickBooksOAuth: () => ({ exchangeCode: app.exchangeCode }),
 }));

@@ -1,7 +1,7 @@
 import type { Clock } from "@/lib/types/order.types";
-import type { QboConnection, QboConnectionStore } from "@/infra/db/qbo-connection.store";
-import type { QuickBooksOAuthClient } from "./oauth-client";
-import { QuickBooksError } from "./quickbooks-error";
+import type { QboConnection, QboConnectionStore } from "./connectionStore";
+import type { QuickBooksOAuthClient } from "./oauthClient";
+import { QuickBooksError } from "./quickbooksError";
 
 const REFRESH_EARLY_MS = 5 * 60 * 1000;
 

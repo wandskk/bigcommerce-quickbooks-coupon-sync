@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assertSandbox, buildConnectorInvoice, orderLinesSchema, orderTotalsSchema } from "./connector-invoice";
+import { assertSandbox, buildConnectorInvoice, orderLinesSchema, orderTotalsSchema } from "@/lib/services/quickbooks/connectorInvoice";
 
 const build = (totals: object, lines: object[]) =>
   buildConnectorInvoice({

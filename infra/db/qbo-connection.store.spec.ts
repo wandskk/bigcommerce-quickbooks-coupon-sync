@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { QboConnectionStore, type QboConnection } from "./qbo-connection.store";
+import { QboConnectionStore, type QboConnection } from "@/lib/services/quickbooks/connectionStore";
 import { createTestDatabase, type TestDatabase } from "./test-database";
 
 const connection: QboConnection = {

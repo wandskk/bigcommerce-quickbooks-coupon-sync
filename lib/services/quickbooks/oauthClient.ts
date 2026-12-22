@@ -1,8 +1,8 @@
 import { z } from "zod";
 import type { Clock } from "@/lib/types/order.types";
-import type { QboTokens } from "@/infra/db/qbo-connection.store";
+import type { QboTokens } from "./connectionStore";
 import { fetchWithTimeout } from "@/lib/utils/fetch.utils";
-import { QUICKBOOKS, QuickBooksError } from "./quickbooks-error";
+import { QUICKBOOKS, QuickBooksError } from "./quickbooksError";
 
 const AUTHORIZE_URL = "https://appcenter.intuit.com/connect/oauth2";
 const TOKEN_URL = "https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer";

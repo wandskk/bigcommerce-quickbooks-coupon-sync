@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { DomainError } from "./domain-error";
-import { OrderSync, type OrderSyncProps, type OrderSyncStatus } from "./order-sync.entity";
+import { DomainError } from "@/lib/services/order/domainError";
+import { OrderSync, type OrderSyncProps, type OrderSyncStatus } from "@/lib/services/order/orderSync";
 
 const errorWith = (code: string) => expect.objectContaining({ code });
 const HOUR = 60 * 60 * 1000;

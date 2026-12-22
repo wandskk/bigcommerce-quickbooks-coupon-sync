@@ -1,15 +1,15 @@
 // The wiring of the app. Everything is built on first use: a build must not need the environment.
-import { ReconcileOrder } from "@/application/reconcile-order.use-case";
+import { ReconcileOrder } from "@/lib/services/order/reconcileOrder";
 import type { Clock } from "@/lib/types/order.types";
-import { BigCommerceOrders } from "@/infra/bigcommerce/bigcommerce-orders";
+import { BigCommerceOrders } from "@/lib/services/bigcommerce/orders";
 import { PgDatabase } from "@/db/database";
-import { PostgresOrderSyncRepository } from "@/infra/db/postgres-order-sync.repository";
-import { QboConnectionStore } from "@/infra/db/qbo-connection.store";
+import { PostgresOrderSyncRepository } from "@/lib/services/order/orderSyncRepository";
+import { QboConnectionStore } from "@/lib/services/quickbooks/connectionStore";
 import { readEnv } from "@/lib/validators/env";
-import { AccessTokenProvider } from "@/infra/quickbooks/access-token.provider";
-import { QuickBooksOAuthClient } from "@/infra/quickbooks/oauth-client";
-import { QuickBooksClient } from "@/infra/quickbooks/quickbooks-client";
-import { QuickBooksSalesDocuments } from "@/infra/quickbooks/quickbooks-sales-documents";
+import { AccessTokenProvider } from "@/lib/services/quickbooks/accessToken";
+import { QuickBooksOAuthClient } from "@/lib/services/quickbooks/oauthClient";
+import { QuickBooksClient } from "@/lib/services/quickbooks/client";
+import { QuickBooksSalesDocuments } from "@/lib/services/quickbooks/salesDocuments";
 
 export const clock: Clock = { now: () => new Date() };
 

@@ -2,9 +2,9 @@
 
 import { refresh } from "next/cache";
 import { headers } from "next/headers";
-import { retryOrder } from "@/application/retry-order";
+import { retryOrder } from "@/lib/services/order/retryOrder";
 import { isAdmin } from "@/lib/helpers/admin.helpers";
-import { clock, getOrderSyncs, getReconcileOrder } from "@/infra/container";
+import { clock, getOrderSyncs, getReconcileOrder } from "@/lib/services/container";
 
 export async function tryNow(data: FormData): Promise<void> {
   if (!isAdmin(await headers())) throw new Error("UNAUTHORIZED");

@@ -1,4 +1,4 @@
-import type { DocumentType, OrderSync } from "@/domain/order-sync.entity";
+import type { DocumentType, OrderSync } from "@/lib/services/order/orderSync";
 
 export interface OrderSyncRepository {
   findByOrderId(orderId: number): Promise<OrderSync | null>;

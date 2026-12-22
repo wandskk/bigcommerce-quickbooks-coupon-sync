@@ -1,4 +1,4 @@
-import { DomainError } from "./domain-error";
+import { DomainError } from "./domainError";
 
 const NOTE_LIMIT = 4000;
 const EXISTING_MARKER = /\[BC-COUPON: [^[\]\r\n]*\]/;

@@ -1,5 +1,5 @@
 // Usage: npx tsx --env-file-if-exists=.env.local scripts/register-webhooks.ts <public url>
-import { registerWebhooks } from "@/infra/bigcommerce/webhook-registration";
+import { registerWebhooks } from "@/lib/services/bigcommerce/webhookRegistration";
 import { readEnv } from "@/lib/validators/env";
 
 async function main() {

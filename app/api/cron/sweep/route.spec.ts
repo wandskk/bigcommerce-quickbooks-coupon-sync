@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { OrderSync } from "@/domain/order-sync.entity";
+import { OrderSync } from "@/lib/services/order/orderSync";
 import { GET } from "./route";
 
 const app = vi.hoisted(() => ({
@@ -8,7 +8,7 @@ const app = vi.hoisted(() => ({
   secondsPerOrder: 0,
 }));
 
-vi.mock("@/infra/container", () => ({
+vi.mock("@/lib/services/container", () => ({
   getOrderSyncs: () => ({
     listPending: async (now: Date) => app.pending.map((orderId) => OrderSync.receive({ orderId, now })),
   }),

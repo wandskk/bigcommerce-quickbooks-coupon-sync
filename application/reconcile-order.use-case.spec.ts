@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { DomainError } from "@/domain/domain-error";
-import { OrderSync, type OrderSyncProps, type OrderSyncStatus } from "@/domain/order-sync.entity";
+import { DomainError } from "@/lib/services/order/domainError";
+import { OrderSync, type OrderSyncProps, type OrderSyncStatus } from "@/lib/services/order/orderSync";
 import type { SalesDocument, StoreOrder } from "@/lib/types/order.types";
-import { ReconcileOrder } from "./reconcile-order.use-case";
+import { ReconcileOrder } from "@/lib/services/order/reconcileOrder";
 
 const HOUR = 60 * 60 * 1000;
 const start = new Date("2026-01-10T12:00:00.000Z");

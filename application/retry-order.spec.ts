@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { DomainError } from "@/domain/domain-error";
-import { OrderSync, type OrderSyncStatus } from "@/domain/order-sync.entity";
-import { retryOrder } from "./retry-order";
+import { DomainError } from "@/lib/services/order/domainError";
+import { OrderSync, type OrderSyncStatus } from "@/lib/services/order/orderSync";
+import { retryOrder } from "@/lib/services/order/retryOrder";
 
 const now = new Date("2026-01-10T12:00:00.000Z");
 

@@ -1,4 +1,4 @@
-import { DomainError } from "./domain-error";
+import { DomainError } from "./domainError";
 
 const EXPIRES_AFTER_MS = 72 * 60 * 60 * 1000;
 

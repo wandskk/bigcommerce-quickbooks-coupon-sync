@@ -1,6 +1,6 @@
-import { CouponMarker } from "@/domain/coupon-marker.vo";
-import { DomainError } from "@/domain/domain-error";
-import { OrderSync, type OrderSyncStatus } from "@/domain/order-sync.entity";
+import { CouponMarker } from "./couponMarker";
+import { DomainError } from "./domainError";
+import { OrderSync, type OrderSyncStatus } from "./orderSync";
 import { errorDetails } from "@/lib/utils/error.utils";
 import type { Clock, OrderSyncRepository, SalesDocuments, StoreOrders } from "@/lib/types/order.types";
 

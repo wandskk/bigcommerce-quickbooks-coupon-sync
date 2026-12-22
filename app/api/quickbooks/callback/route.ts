@@ -1,9 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { errorDetails } from "@/lib/utils/error.utils";
 import { isAdmin, unauthorized } from "@/lib/helpers/admin.helpers";
-import { getQboConnections, getQuickBooksOAuth } from "@/infra/container";
+import { getQboConnections, getQuickBooksOAuth } from "@/lib/services/container";
 import { readEnv } from "@/lib/validators/env";
-import { matchesState, STATE_COOKIE, STATE_COOKIE_OPTIONS } from "@/infra/quickbooks/oauth-state";
+import { matchesState, STATE_COOKIE, STATE_COOKIE_OPTIONS } from "@/lib/services/quickbooks/oauthState";
 
 export async function GET(request: NextRequest): Promise<Response> {
   if (!isAdmin(request.headers)) return unauthorized();

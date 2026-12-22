@@ -1,5 +1,5 @@
 import { errorDetails } from "@/lib/utils/error.utils";
-import { getOrderSyncs } from "@/infra/container";
+import { getOrderSyncs } from "@/lib/services/container";
 import { buildDashboard, DASHBOARD_LIMIT, type Dashboard } from "./view-model";
 
 export async function loadDashboard(): Promise<Dashboard | null> {

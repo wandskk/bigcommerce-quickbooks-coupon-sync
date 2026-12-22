@@ -1,6 +1,6 @@
 import type { Clock, OrderSyncRepository } from "@/lib/types/order.types";
-import type { ReconcileOrder } from "./reconcile-order.use-case";
-import { reconcileSafely, type ReconcileOutcome } from "./reconcile-safely";
+import type { ReconcileOrder } from "./reconcileOrder";
+import { reconcileSafely, type ReconcileOutcome } from "./reconcileSafely";
 
 interface RetryOrderDependencies {
   orderSyncs: OrderSyncRepository;

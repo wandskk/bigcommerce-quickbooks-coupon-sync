@@ -1,9 +1,9 @@
 import { z } from "zod";
 import type { SalesDocument, SalesDocuments } from "@/lib/types/order.types";
-import { DomainError } from "@/domain/domain-error";
-import type { DocumentType } from "@/domain/order-sync.entity";
-import type { QuickBooksClient } from "./quickbooks-client";
-import { QuickBooksError } from "./quickbooks-error";
+import { DomainError } from "@/lib/services/order/domainError";
+import type { DocumentType } from "@/lib/services/order/orderSync";
+import type { QuickBooksClient } from "./client";
+import { QuickBooksError } from "./quickbooksError";
 
 const TYPES: DocumentType[] = ["Invoice", "SalesReceipt"];
 const CLOSED_PERIOD = "6210";

@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { isAuthenticWebhook } from "./webhook-verifier";
+import { isAuthenticWebhook } from "@/lib/services/bigcommerce/webhookVerifier";
 
 const SECRETS = { webhookSecret: "test-webhook-secret", clientSecret: "test-client-secret" };
 const BODY = '{"scope":"store/order/created","data":{"type":"order","id":120}}';

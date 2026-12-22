@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { ReconcileOrder } from "@/application/reconcile-order.use-case";
-import { OrderSync, type OrderSyncProps } from "@/domain/order-sync.entity";
-import { PostgresOrderSyncRepository } from "./postgres-order-sync.repository";
+import { ReconcileOrder } from "@/lib/services/order/reconcileOrder";
+import { OrderSync, type OrderSyncProps } from "@/lib/services/order/orderSync";
+import { PostgresOrderSyncRepository } from "@/lib/services/order/orderSyncRepository";
 import { createTestDatabase, type TestDatabase } from "./test-database";
 
 const HOUR = 60 * 60 * 1000;

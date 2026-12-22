@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { fetchWithTimeout } from "@/lib/utils/fetch.utils";
-import type { AccessTokenProvider, QboAccess } from "./access-token.provider";
-import { QUICKBOOKS, QuickBooksError } from "./quickbooks-error";
+import type { AccessTokenProvider, QboAccess } from "./accessToken";
+import { QUICKBOOKS, QuickBooksError } from "./quickbooksError";
 
 const BASE_URLS = {
   sandbox: "https://sandbox-quickbooks.api.intuit.com",

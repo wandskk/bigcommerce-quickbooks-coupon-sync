@@ -2,20 +2,20 @@
 // connector would create, with the discount total and without the coupon code.
 // Usage: npx tsx --env-file-if-exists=.env.local scripts/simulate-connector.ts <order id>
 import { z } from "zod";
-import { bigCommerceRequest } from "@/infra/bigcommerce/bigcommerce-api";
+import { bigCommerceRequest } from "@/lib/services/bigcommerce/api";
 import { PgDatabase } from "@/db/database";
-import { QboConnectionStore } from "@/infra/db/qbo-connection.store";
+import { QboConnectionStore } from "@/lib/services/quickbooks/connectionStore";
 import { readEnv } from "@/lib/validators/env";
-import { AccessTokenProvider } from "@/infra/quickbooks/access-token.provider";
+import { AccessTokenProvider } from "@/lib/services/quickbooks/accessToken";
 import {
   assertSandbox,
   buildConnectorInvoice,
   orderLinesSchema,
   orderTotalsSchema,
-} from "@/infra/quickbooks/connector-invoice";
-import { QuickBooksOAuthClient } from "@/infra/quickbooks/oauth-client";
-import { QuickBooksClient } from "@/infra/quickbooks/quickbooks-client";
-import { documentNumber, QuickBooksSalesDocuments } from "@/infra/quickbooks/quickbooks-sales-documents";
+} from "@/lib/services/quickbooks/connectorInvoice";
+import { QuickBooksOAuthClient } from "@/lib/services/quickbooks/oauthClient";
+import { QuickBooksClient } from "@/lib/services/quickbooks/client";
+import { documentNumber, QuickBooksSalesDocuments } from "@/lib/services/quickbooks/salesDocuments";
 
 // The largest page the products endpoint returns; demo orders are far below it.
 const MAX_LINES = 250;

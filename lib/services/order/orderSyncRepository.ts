@@ -1,6 +1,6 @@
 import type { OrderSyncRepository } from "@/lib/types/order.types";
-import { DomainError } from "@/domain/domain-error";
-import { OrderSync, type DocumentType, type OrderSyncStatus } from "@/domain/order-sync.entity";
+import { DomainError } from "./domainError";
+import { OrderSync, type DocumentType, type OrderSyncStatus } from "./orderSync";
 import type { Database, Row } from "@/db/database";
 
 const DEFAULT_PENDING_LIMIT = 100;

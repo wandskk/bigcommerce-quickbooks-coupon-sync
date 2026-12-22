@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { DomainError } from "@/domain/domain-error";
-import { QboConnectionStore, type QboTokens } from "@/infra/db/qbo-connection.store";
+import { DomainError } from "@/lib/services/order/domainError";
+import { QboConnectionStore, type QboTokens } from "@/lib/services/quickbooks/connectionStore";
 import { createTestDatabase, type TestDatabase } from "@/infra/db/test-database";
-import { AccessTokenProvider } from "./access-token.provider";
-import { QuickBooksError } from "./quickbooks-error";
+import { AccessTokenProvider } from "@/lib/services/quickbooks/accessToken";
+import { QuickBooksError } from "@/lib/services/quickbooks/quickbooksError";
 
 const NOW = new Date("2026-01-10T12:00:00.000Z");
 const inMinutes = (minutes: number) => new Date(NOW.getTime() + minutes * 60_000);

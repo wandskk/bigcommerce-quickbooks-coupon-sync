@@ -1,5 +1,5 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { PostgresOrderSyncRepository } from "@/infra/db/postgres-order-sync.repository";
+import { PostgresOrderSyncRepository } from "@/lib/services/order/orderSyncRepository";
 import { createTestDatabase, type TestDatabase } from "@/infra/db/test-database";
 import { POST } from "./route";
 
@@ -10,7 +10,7 @@ const app = vi.hoisted(() => ({
 }));
 
 vi.mock("next/server", () => ({ after: (task: () => unknown) => void app.afterResponse.push(task) }));
-vi.mock("@/infra/container", () => ({
+vi.mock("@/lib/services/container", () => ({
   getOrderSyncs: () => app.orderSyncs,
   getReconcileOrder: () => ({
     execute: async ({ orderId }: { orderId: number }) => {

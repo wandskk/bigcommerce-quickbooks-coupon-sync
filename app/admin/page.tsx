@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { Suspense } from "react";
 import { errorDetails } from "@/lib/utils/error.utils";
 import { isAdmin } from "@/lib/helpers/admin.helpers";
-import { getQboTokens } from "@/infra/container";
+import { getQboTokens } from "@/lib/services/container";
 import { OrdersPanel } from "@/app/dashboard/orders-panel";
 import styles from "@/app/dashboard/dashboard.module.css";
 import { tryNow } from "./actions";

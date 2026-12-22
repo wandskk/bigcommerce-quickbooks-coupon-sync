@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { CouponMarker } from "./coupon-marker.vo";
-import { DomainError } from "./domain-error";
+import { CouponMarker } from "@/lib/services/order/couponMarker";
+import { DomainError } from "@/lib/services/order/domainError";
 
 const errorWith = (code: string) => expect.objectContaining({ code });
 const marker = CouponMarker.create(["SAVE10", "FREESHIP"]);

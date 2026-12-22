@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { SalesDocument } from "@/lib/types/order.types";
-import { DomainError } from "@/domain/domain-error";
+import { DomainError } from "@/lib/services/order/domainError";
 import { fakeFetch } from "@/infra/bigcommerce/fake-fetch.spec-helper";
-import { QuickBooksClient } from "./quickbooks-client";
-import { QuickBooksSalesDocuments } from "./quickbooks-sales-documents";
+import { QuickBooksClient } from "@/lib/services/quickbooks/client";
+import { QuickBooksSalesDocuments } from "@/lib/services/quickbooks/salesDocuments";
 
 function setup(prefix: string, ...responses: Response[]) {
   const { fetch, calls } = fakeFetch(...responses);

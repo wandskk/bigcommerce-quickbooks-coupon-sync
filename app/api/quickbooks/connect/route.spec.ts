@@ -1,9 +1,9 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { matchesState, STATE_COOKIE } from "@/infra/quickbooks/oauth-state";
+import { matchesState, STATE_COOKIE } from "@/lib/services/quickbooks/oauthState";
 import { GET } from "./route";
 
-vi.mock("@/infra/container", () => ({
+vi.mock("@/lib/services/container", () => ({
   getQuickBooksOAuth: () => ({ authorizeUrl: (state: string) => `https://intuit.test/authorize?state=${state}` }),
 }));
 

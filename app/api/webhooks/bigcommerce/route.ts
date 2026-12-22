@@ -1,9 +1,9 @@
 import { after } from "next/server";
 import { errorDetails } from "@/lib/utils/error.utils";
-import { reconcileSafely } from "@/application/reconcile-safely";
+import { reconcileSafely } from "@/lib/services/order/reconcileSafely";
 import { parseWebhookPayload } from "@/lib/validators/webhook";
-import { isAuthenticWebhook } from "@/infra/bigcommerce/webhook-verifier";
-import { getOrderSyncs, getReconcileOrder } from "@/infra/container";
+import { isAuthenticWebhook } from "@/lib/services/bigcommerce/webhookVerifier";
+import { getOrderSyncs, getReconcileOrder } from "@/lib/services/container";
 import { readEnv } from "@/lib/validators/env";
 
 export async function POST(request: Request): Promise<Response> {

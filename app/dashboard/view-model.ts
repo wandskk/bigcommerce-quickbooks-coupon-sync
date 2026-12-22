@@ -1,4 +1,4 @@
-import type { DocumentType, OrderSync, OrderSyncProps, OrderSyncStatus } from "@/domain/order-sync.entity";
+import type { DocumentType, OrderSync, OrderSyncProps, OrderSyncStatus } from "@/lib/services/order/orderSync";
 
 export const DASHBOARD_LIMIT = 100;
 

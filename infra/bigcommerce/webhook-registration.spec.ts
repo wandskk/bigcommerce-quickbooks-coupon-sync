@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fakeFetch } from "./fake-fetch.spec-helper";
-import { registerWebhooks } from "./webhook-registration";
+import { registerWebhooks } from "@/lib/services/bigcommerce/webhookRegistration";
 
 const HOOKS = "https://api.bigcommerce.com/stores/abc123/v3/hooks";
 const DESTINATION = "https://app.example.com/api/webhooks/bigcommerce";
