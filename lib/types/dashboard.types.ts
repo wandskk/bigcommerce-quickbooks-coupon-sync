@@ -1,4 +1,4 @@
-import type { OrderSyncStatus } from "@/lib/services/order/orderSync";
+import type { OrderSyncStatus } from "@/lib/types/order.types";
 
 export interface DashboardRow {
   orderId: number;
@@ -10,7 +10,7 @@ export interface DashboardRow {
   updatedAt: string;
   updatedAtIso: string;
   reason: string | null;
-  canTry: boolean;
+  canRetry: boolean;
 }
 
 export interface DashboardTotal {

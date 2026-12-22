@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import type { SalesDocument } from "@/lib/types/order.types";
 import { DomainError } from "@/lib/services/order/domainError";
-import { fakeFetch } from "@/tests/helpers/fakeFetch";
 import { QuickBooksClient } from "@/lib/services/quickbooks/client";
 import { QuickBooksSalesDocuments } from "@/lib/services/quickbooks/salesDocuments";
+import type { SalesDocument } from "@/lib/types/order.types";
+import { fakeFetch } from "@/tests/helpers/fakeFetch";
 
 function setup(prefix: string, ...responses: Response[]) {
   const { fetch, calls } = fakeFetch(...responses);
@@ -16,7 +16,7 @@ const found = (entity: string, ...rows: object[]) => Response.json({ QueryRespon
 const nothing = () => Response.json({ QueryResponse: {} });
 const queryOf = (url: string) => new URL(url).searchParams.get("query");
 
-const receipt: SalesDocument = { id: "146", type: "SalesReceipt", syncToken: "3", number: "BC-101", note: null };
+const receipt: SalesDocument = { id: "146", type: "SalesReceipt", syncToken: "3", note: null };
 
 describe("QuickBooksSalesDocuments", () => {
   it("finds invoices and sales receipts by document number", async () => {
@@ -27,7 +27,7 @@ describe("QuickBooksSalesDocuments", () => {
     );
 
     await expect(documents.findByOrderId(101)).resolves.toEqual([
-      { id: "145", type: "Invoice", syncToken: "0", number: "BC-101", note: "Call first" },
+      { id: "145", type: "Invoice", syncToken: "0", note: "Call first" },
       receipt,
     ]);
     expect(calls.map((call) => queryOf(call.url))).toEqual([

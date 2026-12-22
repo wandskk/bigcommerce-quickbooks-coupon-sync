@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { fakeFetch } from "@/tests/helpers/fakeFetch";
 import { QuickBooksClient } from "@/lib/services/quickbooks/client";
+import { fakeFetch } from "@/tests/helpers/fakeFetch";
 
 const schema = z.object({ ok: z.boolean() });
 

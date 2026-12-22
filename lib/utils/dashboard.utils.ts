@@ -1,16 +1,19 @@
 import { ORDER_CONSTANTS } from "@/lib/constants/order";
-import type { OrderSync, OrderSyncProps, OrderSyncStatus } from "@/lib/services/order/orderSync";
+import type { OrderSync } from "@/lib/services/order/orderSync";
 import type { Dashboard, DashboardRow } from "@/lib/types/dashboard.types";
+import type { OrderSyncProps, OrderSyncStatus } from "@/lib/types/order.types";
 
-const { statusLabels, documentLabels, interruptionReasons, failureReasons } = ORDER_CONSTANTS;
+const { statusLabels, documentLabels } = ORDER_CONSTANTS;
 
 function reasonFor({ status, failureReason, heldSince }: OrderSyncProps): string | null {
-  if (heldSince) return "On hold: incomplete, cancelled or declined in the store.";
-  if (status === "expired") return "No sales document appeared within 72 hours.";
+  if (heldSince) return ORDER_CONSTANTS.heldReason;
+  if (status === "expired") return ORDER_CONSTANTS.expiredReason;
   if (!failureReason) return null;
-  if (status !== "failed") return interruptionReasons[failureReason] ?? "The last attempt failed. It will be tried again.";
+  if (status !== "failed") {
+    return ORDER_CONSTANTS.interruptionReasons[failureReason] ?? ORDER_CONSTANTS.defaultInterruptionReason;
+  }
   // Some reasons end with the code of the service, as in "REASON:6000".
-  return failureReasons[failureReason.split(":")[0]] ?? "The order could not be processed.";
+  return ORDER_CONSTANTS.failureReasons[failureReason.split(":")[0]] ?? ORDER_CONSTANTS.defaultFailureReason;
 }
 
 function toRow(sync: OrderSync): DashboardRow {
@@ -26,7 +29,7 @@ function toRow(sync: OrderSync): DashboardRow {
     updatedAt: `${updatedAtIso.slice(0, 10)} ${updatedAtIso.slice(11, 16)} UTC`,
     updatedAtIso,
     reason: reasonFor(props),
-    canTry: !sync.isFinished || sync.isRetryable,
+    canRetry: !sync.isFinished || sync.isRetryable,
   };
 }
 

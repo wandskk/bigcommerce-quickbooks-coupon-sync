@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -12,6 +11,7 @@ import {
 import { ORDER_CONSTANTS } from "@/lib/constants/order";
 import type { DashboardRow, RetryAction } from "@/lib/types/dashboard.types";
 import OrderStatusBadge from "./orderStatusBadge";
+import RetryOrderButton from "./retryOrderButton";
 
 interface OrderTableProps {
   rows: DashboardRow[];
@@ -19,7 +19,7 @@ interface OrderTableProps {
   retry?: RetryAction;
 }
 
-const COLUMNS = ["Order", "Status", "Coupons", "Attempts", "Document", "Last update", "Reason"];
+const { columns } = ORDER_CONSTANTS;
 
 const OrderTable = ({ rows, retry }: OrderTableProps) => {
   return (
@@ -29,8 +29,8 @@ const OrderTable = ({ rows, retry }: OrderTableProps) => {
         count the orders listed.
       </TableCaption>
       <TableHeader>
-        <tr>
-          {COLUMNS.map((column) => (
+        <tr role="row">
+          {Object.values(columns).map((column) => (
             <TableHead key={column}>{column}</TableHead>
           ))}
           {retry && <TableHead>Action</TableHead>}
@@ -48,29 +48,31 @@ const OrderTable = ({ rows, retry }: OrderTableProps) => {
 const OrderRow = ({ row, retry }: { row: DashboardRow; retry?: RetryAction }) => {
   return (
     <TableRow>
-      <TableRowHeader label="Order">{row.orderId}</TableRowHeader>
-      <TableCell label="Status">
+      <TableRowHeader label={columns.order}>{row.orderId}</TableRowHeader>
+      <TableCell label={columns.status}>
         <OrderStatusBadge status={row.status} label={row.statusLabel} />
       </TableCell>
-      <TableCell label="Coupons">{row.couponCodes || "-"}</TableCell>
-      <TableCell label="Attempts">{row.attempts}</TableCell>
-      <TableCell label="Document">{row.document ?? "-"}</TableCell>
-      <TableCell label="Last update">
+      <TableCell label={columns.coupons}>{row.couponCodes || "-"}</TableCell>
+      <TableCell label={columns.attempts}>{row.attempts}</TableCell>
+      <TableCell label={columns.document}>{row.document ?? "-"}</TableCell>
+      <TableCell label={columns.lastUpdate}>
         <time dateTime={row.updatedAtIso}>{row.updatedAt}</time>
       </TableCell>
-      <TableCell label="Reason">{row.reason ?? "-"}</TableCell>
-      {retry && <TableCell label="Action">{row.canTry && <TryNowForm orderId={row.orderId} retry={retry} />}</TableCell>}
+      <TableCell label={columns.reason}>{row.reason ?? "-"}</TableCell>
+      {retry && (
+        <TableCell label="Action">
+          {row.canRetry ? <RetryOrderForm orderId={row.orderId} retry={retry} /> : "-"}
+        </TableCell>
+      )}
     </TableRow>
   );
 };
 
-const TryNowForm = ({ orderId, retry }: { orderId: number; retry: RetryAction }) => {
+const RetryOrderForm = ({ orderId, retry }: { orderId: number; retry: RetryAction }) => {
   return (
     <form action={retry}>
       <input type="hidden" name="orderId" value={orderId} />
-      <Button type="submit" aria-label={`Try order ${orderId} now`}>
-        Try now
-      </Button>
+      <RetryOrderButton orderId={orderId} />
     </form>
   );
 };

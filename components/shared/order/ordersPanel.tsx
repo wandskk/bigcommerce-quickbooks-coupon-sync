@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { Card } from "@/components/ui/card";
-import { getDashboard } from "@/lib/actions/order/getDashboard";
+import { getDashboard } from "@/lib/actions/order";
 import type { RetryAction } from "@/lib/types/dashboard.types";
 import OrderTable from "./orderTable";
 import OrderTotals from "./orderTotals";

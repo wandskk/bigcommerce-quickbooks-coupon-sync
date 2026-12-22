@@ -18,10 +18,6 @@ export class CouponMarker {
     return new CouponMarker(`[BC-COUPON: ${[...unique.values()].join(", ")}]`);
   }
 
-  equals(other: CouponMarker): boolean {
-    return this.text === other.text;
-  }
-
   isIn(note: string | null | undefined): boolean {
     return note?.includes(this.text) ?? false;
   }

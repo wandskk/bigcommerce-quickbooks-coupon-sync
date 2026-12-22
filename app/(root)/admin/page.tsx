@@ -3,13 +3,12 @@ import { headers } from "next/headers";
 import { Suspense } from "react";
 import OrdersPanel from "@/components/shared/order/ordersPanel";
 import { Card } from "@/components/ui/card";
-import { tryNow } from "@/lib/actions/order/tryNow";
-import { APP_CONSTANTS } from "@/lib/constants/app";
+import { retryOrderNow } from "@/lib/actions/order";
 import { isAdmin } from "@/lib/helpers/admin.helpers";
 import ConnectionStatus from "./connectionStatus";
 
 export const metadata: Metadata = {
-  title: `Admin | ${APP_CONSTANTS.name}`,
+  title: "Admin",
 };
 
 const AdminPage = () => {
@@ -28,8 +27,12 @@ const AdminContent = async () => {
 
   return (
     <>
-      <ConnectionStatus />
-      <OrdersPanel retry={tryNow} />
+      <Suspense fallback={<Card>Checking QuickBooks…</Card>}>
+        <ConnectionStatus />
+      </Suspense>
+      <Suspense fallback={<Card>Loading orders…</Card>}>
+        <OrdersPanel retry={retryOrderNow} />
+      </Suspense>
     </>
   );
 };

@@ -1,14 +1,25 @@
-import type { DocumentType, OrderSyncStatus } from "@/lib/services/order/orderSync";
+import type { DocumentType, OrderSyncStatus } from "@/lib/types/order.types";
+
+type OrderColumn = "order" | "status" | "coupons" | "attempts" | "document" | "lastUpdate" | "reason";
+
+const WAIT_LIMIT_HOURS = 72;
 
 interface OrderConstants {
+  waitLimitHours: number;
   dashboardLimit: number;
   statusLabels: Record<OrderSyncStatus, string>;
   documentLabels: Record<DocumentType, string>;
+  columns: Record<OrderColumn, string>;
+  heldReason: string;
+  expiredReason: string;
+  defaultInterruptionReason: string;
+  defaultFailureReason: string;
   interruptionReasons: Record<string, string>;
   failureReasons: Record<string, string>;
 }
 
 export const ORDER_CONSTANTS: OrderConstants = {
+  waitLimitHours: WAIT_LIMIT_HOURS,
   dashboardLimit: 100,
   // The order of the keys is the order of the totals on screen.
   statusLabels: {
@@ -23,6 +34,19 @@ export const ORDER_CONSTANTS: OrderConstants = {
     Invoice: "Invoice",
     SalesReceipt: "Sales receipt",
   },
+  columns: {
+    order: "Order",
+    status: "Status",
+    coupons: "Coupons",
+    attempts: "Attempts",
+    document: "Document",
+    lastUpdate: "Last update",
+    reason: "Reason",
+  },
+  heldReason: "On hold: incomplete, cancelled or declined in the store.",
+  expiredReason: `No sales document appeared within ${WAIT_LIMIT_HOURS} hours.`,
+  defaultInterruptionReason: "The last attempt failed. It will be tried again.",
+  defaultFailureReason: "The order could not be processed.",
   interruptionReasons: {
     QBO_NOT_CONNECTED: "QuickBooks is not connected.",
     QBO_RECONNECT_REQUIRED: "QuickBooks must be connected again.",

@@ -1,7 +1,7 @@
 import { z } from "zod";
-import type { SalesDocument, SalesDocuments } from "@/lib/types/order.types";
 import { DomainError } from "@/lib/services/order/domainError";
-import type { DocumentType } from "@/lib/services/order/orderSync";
+import type { SalesDocument, SalesDocuments } from "@/lib/types/order.types";
+import type { DocumentType } from "@/lib/types/order.types";
 import type { QuickBooksClient } from "./client";
 import { QuickBooksError } from "./quickbooksError";
 
@@ -38,8 +38,8 @@ export class QuickBooksSalesDocuments implements SalesDocuments {
       const sql = `select * from ${type} where DocNumber = '${number}'`;
       const { QueryResponse } = await this.client.request(`query?query=${encodeURIComponent(sql)}`, querySchema);
       for (const row of QueryResponse[type] ?? []) {
-        const { Id: id, SyncToken: syncToken, DocNumber, PrivateNote } = row;
-        found.push({ id, type, syncToken, number: DocNumber, note: PrivateNote ?? null });
+        const { Id: id, SyncToken: syncToken, PrivateNote } = row;
+        found.push({ id, type, syncToken, note: PrivateNote ?? null });
       }
     }
     return found;

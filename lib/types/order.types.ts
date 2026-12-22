@@ -1,4 +1,25 @@
-import type { DocumentType, OrderSync } from "@/lib/services/order/orderSync";
+import type { OrderSync } from "@/lib/services/order/orderSync";
+
+export type OrderSyncStatus = "received" | "no_coupon" | "waiting_document" | "synced" | "expired" | "failed";
+export type DocumentType = "Invoice" | "SalesReceipt";
+
+export interface OrderSyncProps {
+  orderId: number;
+  status: OrderSyncStatus;
+  couponCodes: string[];
+  documentId: string | null;
+  documentType: DocumentType | null;
+  attempts: number;
+  failureReason: string | null;
+  receivedAt: Date;
+  // Start of the current wait for a document, which can be days after the first event.
+  waitingSince: Date | null;
+  // Start of the current hold: set only while the last look at the order found that it is not a sale.
+  heldSince: Date | null;
+  updatedAt: Date;
+  // Version that was read from the repository; 0 until the first save.
+  version: number;
+}
 
 export interface OrderSyncRepository {
   findByOrderId(orderId: number): Promise<OrderSync | null>;
@@ -21,7 +42,6 @@ export interface SalesDocument {
   id: string;
   type: DocumentType;
   syncToken: string;
-  number: string;
   note: string | null;
 }
 
