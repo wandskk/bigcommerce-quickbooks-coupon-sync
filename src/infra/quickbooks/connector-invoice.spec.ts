@@ -6,7 +6,7 @@ const build = (totals: object, lines: object[]) =>
     documentNumber: "BC-101",
     customerId: "58",
     itemId: "1",
-    totals: orderTotalsSchema.parse(totals),
+    totals: orderTotalsSchema.parse({ shipping_cost_ex_tax: "0.0000", ...totals }),
     lines: orderLinesSchema.parse(lines),
   });
 
@@ -33,6 +33,15 @@ describe("buildConnectorInvoice", () => {
         { DetailType: "DiscountLineDetail", Amount: 0.3, DiscountLineDetail: { PercentBased: false } },
       ],
     });
+  });
+
+  it("adds the shipping cost as its own line, so the invoice matches the order total", () => {
+    const invoice = build(
+      { coupon_discount: "0.0000", discount_amount: "0.0000", shipping_cost_ex_tax: "8.0000" },
+      [shirt],
+    );
+
+    expect(invoice.Line).toEqual([itemLine("1 x Shirt", 19.99), itemLine("Shipping", 8)]);
   });
 
   it("has no discount line when nothing was discounted", () => {
