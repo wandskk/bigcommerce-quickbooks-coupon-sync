@@ -3,9 +3,9 @@
 // Usage: npx tsx --env-file-if-exists=.env.local scripts/simulate-connector.ts <order id>
 import { z } from "zod";
 import { bigCommerceRequest } from "@/infra/bigcommerce/bigcommerce-api";
-import { PgDatabase } from "@/infra/db/database";
+import { PgDatabase } from "@/db/database";
 import { QboConnectionStore } from "@/infra/db/qbo-connection.store";
-import { readEnv } from "@/infra/env";
+import { readEnv } from "@/lib/validators/env";
 import { AccessTokenProvider } from "@/infra/quickbooks/access-token.provider";
 import {
   assertSandbox,

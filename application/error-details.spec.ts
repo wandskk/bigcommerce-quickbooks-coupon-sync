@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { errorDetails } from "./error-details";
+import { errorDetails } from "@/lib/utils/error.utils";
 
 describe("errorDetails", () => {
   it("returns code, service and status, never the message", () => {

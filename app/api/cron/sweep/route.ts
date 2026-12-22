@@ -1,7 +1,7 @@
 import { reconcileSafely, type ReconcileOutcome } from "@/application/reconcile-safely";
 import { getOrderSyncs, getReconcileOrder } from "@/infra/container";
-import { safeEqual } from "@/infra/crypto";
-import { readEnv } from "@/infra/env";
+import { safeEqual } from "@/lib/utils/crypto.utils";
+import { readEnv } from "@/lib/validators/env";
 
 export const maxDuration = 300;
 

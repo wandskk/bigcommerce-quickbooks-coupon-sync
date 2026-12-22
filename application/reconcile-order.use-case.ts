@@ -1,8 +1,8 @@
 import { CouponMarker } from "@/domain/coupon-marker.vo";
 import { DomainError } from "@/domain/domain-error";
 import { OrderSync, type OrderSyncStatus } from "@/domain/order-sync.entity";
-import { errorDetails } from "./error-details";
-import type { Clock, OrderSyncRepository, SalesDocuments, StoreOrders } from "./ports";
+import { errorDetails } from "@/lib/utils/error.utils";
+import type { Clock, OrderSyncRepository, SalesDocuments, StoreOrders } from "@/lib/types/order.types";
 
 // Incomplete, Cancelled and Declined: not a sale, at least not yet.
 const INELIGIBLE_STATUS_IDS = [0, 5, 6];

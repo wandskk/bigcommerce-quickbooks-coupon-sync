@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
-import { isAdmin, unauthorized } from "@/infra/admin-auth";
+import { isAdmin, unauthorized } from "@/lib/helpers/admin.helpers";
 import { getQuickBooksOAuth } from "@/infra/container";
-import { readEnv } from "@/infra/env";
+import { readEnv } from "@/lib/validators/env";
 import { signState, STATE_COOKIE, STATE_COOKIE_OPTIONS } from "@/infra/quickbooks/oauth-state";
 
 export async function GET(request: NextRequest): Promise<Response> {

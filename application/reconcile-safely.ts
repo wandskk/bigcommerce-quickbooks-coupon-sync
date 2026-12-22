@@ -1,6 +1,6 @@
 import { DomainError } from "@/domain/domain-error";
 import type { OrderSyncStatus } from "@/domain/order-sync.entity";
-import { errorDetails } from "./error-details";
+import { errorDetails } from "@/lib/utils/error.utils";
 import type { ReconcileOrder } from "./reconcile-order.use-case";
 
 export type ReconcileOutcome = OrderSyncStatus | "try_later" | "error";

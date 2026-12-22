@@ -1,4 +1,4 @@
-import { errorDetails } from "@/application/error-details";
+import { errorDetails } from "./error.utils";
 
 const TIMEOUT_MS = 10_000;
 

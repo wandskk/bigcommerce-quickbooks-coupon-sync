@@ -1,4 +1,4 @@
-import type { Clock, OrderSyncRepository } from "./ports";
+import type { Clock, OrderSyncRepository } from "@/lib/types/order.types";
 import type { ReconcileOrder } from "./reconcile-order.use-case";
 import { reconcileSafely, type ReconcileOutcome } from "./reconcile-safely";
 

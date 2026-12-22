@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fetchWithTimeout } from "./fetch-with-timeout";
+import { fetchWithTimeout } from "@/lib/utils/fetch.utils";
 
 const failingWith = (error: unknown): typeof fetch => () => Promise.reject(error);
 

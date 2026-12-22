@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseWebhookPayload } from "./webhook-payload";
+import { parseWebhookPayload } from "@/lib/validators/webhook";
 
 const payload = (overrides: object = {}) =>
   JSON.stringify({

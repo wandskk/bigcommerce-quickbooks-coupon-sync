@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { isAdmin, unauthorized } from "./admin-auth";
+import { isAdmin, unauthorized } from "@/lib/helpers/admin.helpers";
 
 beforeEach(() => vi.stubEnv("ADMIN_PASSWORD", "pa:ss word for tests"));
 afterEach(() => vi.unstubAllEnvs());

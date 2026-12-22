@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { fetchWithTimeout } from "@/infra/fetch-with-timeout";
+import { fetchWithTimeout } from "@/lib/utils/fetch.utils";
 import type { AccessTokenProvider, QboAccess } from "./access-token.provider";
 import { QUICKBOOKS, QuickBooksError } from "./quickbooks-error";
 

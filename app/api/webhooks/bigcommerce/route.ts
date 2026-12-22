@@ -1,10 +1,10 @@
 import { after } from "next/server";
-import { errorDetails } from "@/application/error-details";
+import { errorDetails } from "@/lib/utils/error.utils";
 import { reconcileSafely } from "@/application/reconcile-safely";
-import { parseWebhookPayload } from "@/infra/bigcommerce/webhook-payload";
+import { parseWebhookPayload } from "@/lib/validators/webhook";
 import { isAuthenticWebhook } from "@/infra/bigcommerce/webhook-verifier";
 import { getOrderSyncs, getReconcileOrder } from "@/infra/container";
-import { readEnv } from "@/infra/env";
+import { readEnv } from "@/lib/validators/env";
 
 export async function POST(request: Request): Promise<Response> {
   const rawBody = await request.text();

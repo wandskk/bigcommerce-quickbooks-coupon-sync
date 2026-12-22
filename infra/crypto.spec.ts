@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decrypt, encrypt, safeEqual } from "./crypto";
+import { decrypt, encrypt, safeEqual } from "@/lib/utils/crypto.utils";
 
 const key = Buffer.alloc(32, 1);
 

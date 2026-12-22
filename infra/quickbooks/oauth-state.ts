@@ -1,7 +1,7 @@
 // The OAuth state travels twice: in the URL sent to Intuit and, signed, in a cookie of the admin's browser.
 // The callback accepts only a state whose signed copy it gets back.
 import { createHmac } from "node:crypto";
-import { safeEqual } from "@/infra/crypto";
+import { safeEqual } from "@/lib/utils/crypto.utils";
 
 export const STATE_COOKIE = "qbo_oauth_state";
 export const STATE_COOKIE_OPTIONS = {

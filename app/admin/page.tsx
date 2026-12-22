@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Suspense } from "react";
-import { errorDetails } from "@/application/error-details";
-import { isAdmin } from "@/infra/admin-auth";
+import { errorDetails } from "@/lib/utils/error.utils";
+import { isAdmin } from "@/lib/helpers/admin.helpers";
 import { getQboTokens } from "@/infra/container";
 import { OrdersPanel } from "@/app/dashboard/orders-panel";
 import styles from "@/app/dashboard/dashboard.module.css";

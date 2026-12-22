@@ -1,4 +1,4 @@
-import type { Clock } from "@/application/ports";
+import type { Clock } from "@/lib/types/order.types";
 import type { QboConnection, QboConnectionStore } from "@/infra/db/qbo-connection.store";
 import type { QuickBooksOAuthClient } from "./oauth-client";
 import { QuickBooksError } from "./quickbooks-error";

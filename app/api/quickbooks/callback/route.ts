@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { errorDetails } from "@/application/error-details";
-import { isAdmin, unauthorized } from "@/infra/admin-auth";
+import { errorDetails } from "@/lib/utils/error.utils";
+import { isAdmin, unauthorized } from "@/lib/helpers/admin.helpers";
 import { getQboConnections, getQuickBooksOAuth } from "@/infra/container";
-import { readEnv } from "@/infra/env";
+import { readEnv } from "@/lib/validators/env";
 import { matchesState, STATE_COOKIE, STATE_COOKIE_OPTIONS } from "@/infra/quickbooks/oauth-state";
 
 export async function GET(request: NextRequest): Promise<Response> {

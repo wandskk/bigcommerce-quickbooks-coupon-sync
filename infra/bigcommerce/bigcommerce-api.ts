@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import { fetchWithTimeout } from "@/infra/fetch-with-timeout";
+import { fetchWithTimeout } from "@/lib/utils/fetch.utils";
 
 const SERVICE = "bigcommerce";
 

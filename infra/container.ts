@@ -1,11 +1,11 @@
 // The wiring of the app. Everything is built on first use: a build must not need the environment.
 import { ReconcileOrder } from "@/application/reconcile-order.use-case";
-import type { Clock } from "@/application/ports";
+import type { Clock } from "@/lib/types/order.types";
 import { BigCommerceOrders } from "@/infra/bigcommerce/bigcommerce-orders";
-import { PgDatabase } from "@/infra/db/database";
+import { PgDatabase } from "@/db/database";
 import { PostgresOrderSyncRepository } from "@/infra/db/postgres-order-sync.repository";
 import { QboConnectionStore } from "@/infra/db/qbo-connection.store";
-import { readEnv } from "./env";
+import { readEnv } from "@/lib/validators/env";
 import { AccessTokenProvider } from "@/infra/quickbooks/access-token.provider";
 import { QuickBooksOAuthClient } from "@/infra/quickbooks/oauth-client";
 import { QuickBooksClient } from "@/infra/quickbooks/quickbooks-client";

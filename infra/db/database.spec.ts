@@ -1,7 +1,7 @@
 import { EventEmitter } from "node:events";
 import type { Pool } from "pg";
 import { describe, expect, it } from "vitest";
-import { PgDatabase } from "./database";
+import { PgDatabase } from "@/db/database";
 
 function fakePool(failOn?: string, failure = new Error("QUERY_FAILED")) {
   const statements: string[] = [];

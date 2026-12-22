@@ -1,4 +1,4 @@
-import { errorDetails } from "@/application/error-details";
+import { errorDetails } from "@/lib/utils/error.utils";
 import { getOrderSyncs } from "@/infra/container";
 import { buildDashboard, DASHBOARD_LIMIT, type Dashboard } from "./view-model";
 

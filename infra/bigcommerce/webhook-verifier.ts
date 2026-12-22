@@ -1,5 +1,5 @@
 import { Webhook, WebhookVerificationError } from "standardwebhooks";
-import { safeEqual } from "@/infra/crypto";
+import { safeEqual } from "@/lib/utils/crypto.utils";
 
 export const SECRET_HEADER = "x-webhook-secret";
 const SIGNATURE_HEADERS = ["webhook-id", "webhook-timestamp", "webhook-signature"];

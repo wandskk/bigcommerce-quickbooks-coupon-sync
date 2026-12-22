@@ -1,7 +1,7 @@
 // Database over an in-memory PGlite with the real schema, for the specs.
 import { PGlite } from "@electric-sql/pglite";
-import type { Database, Row } from "./database";
-import { readSchema } from "./read-schema";
+import type { Database, Row } from "@/db/database";
+import { readSchema } from "@/db/readSchema";
 
 export type TestDatabase = Database & { close(): Promise<void> };
 

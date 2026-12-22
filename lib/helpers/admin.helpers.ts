@@ -1,7 +1,7 @@
 // HTTP Basic with one password; the user name is ignored. Every admin page, route and server action checks it
 // itself, so that none of them depends on a proxy matcher to stay closed.
-import { safeEqual } from "./crypto";
-import { readEnv } from "./env";
+import { safeEqual } from "@/lib/utils/crypto.utils";
+import { readEnv } from "@/lib/validators/env";
 
 const BASIC = "Basic ";
 

@@ -3,7 +3,7 @@
 import { refresh } from "next/cache";
 import { headers } from "next/headers";
 import { retryOrder } from "@/application/retry-order";
-import { isAdmin } from "@/infra/admin-auth";
+import { isAdmin } from "@/lib/helpers/admin.helpers";
 import { clock, getOrderSyncs, getReconcileOrder } from "@/infra/container";
 
 export async function tryNow(data: FormData): Promise<void> {

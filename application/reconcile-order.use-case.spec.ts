@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { DomainError } from "@/domain/domain-error";
 import { OrderSync, type OrderSyncProps, type OrderSyncStatus } from "@/domain/order-sync.entity";
-import type { SalesDocument, StoreOrder } from "./ports";
+import type { SalesDocument, StoreOrder } from "@/lib/types/order.types";
 import { ReconcileOrder } from "./reconcile-order.use-case";
 
 const HOUR = 60 * 60 * 1000;

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { SalesDocument, SalesDocuments } from "@/application/ports";
+import type { SalesDocument, SalesDocuments } from "@/lib/types/order.types";
 import { DomainError } from "@/domain/domain-error";
 import type { DocumentType } from "@/domain/order-sync.entity";
 import type { QuickBooksClient } from "./quickbooks-client";

@@ -1,5 +1,5 @@
-import { decrypt, encrypt } from "@/infra/crypto";
-import type { Database, Queryable } from "./database";
+import { decrypt, encrypt } from "@/lib/utils/crypto.utils";
+import type { Database, Queryable } from "@/db/database";
 
 export interface QboTokens {
   accessToken: string;

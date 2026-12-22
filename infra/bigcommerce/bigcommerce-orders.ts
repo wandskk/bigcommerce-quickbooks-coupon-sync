@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { StoreOrder, StoreOrders } from "@/application/ports";
+import type { StoreOrder, StoreOrders } from "@/lib/types/order.types";
 import { BigCommerceError, bigCommerceRequest, type BigCommerceConfig } from "./bigcommerce-api";
 
 const COUPONS_PER_PAGE = 50;

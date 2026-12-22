@@ -1,7 +1,7 @@
 import { z } from "zod";
-import type { Clock } from "@/application/ports";
+import type { Clock } from "@/lib/types/order.types";
 import type { QboTokens } from "@/infra/db/qbo-connection.store";
-import { fetchWithTimeout } from "@/infra/fetch-with-timeout";
+import { fetchWithTimeout } from "@/lib/utils/fetch.utils";
 import { QUICKBOOKS, QuickBooksError } from "./quickbooks-error";
 
 const AUTHORIZE_URL = "https://appcenter.intuit.com/connect/oauth2";
