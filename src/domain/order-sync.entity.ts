@@ -16,6 +16,8 @@ export interface OrderSyncProps {
   receivedAt: Date;
   // Start of the current wait for a document, which can be days after the first event.
   waitingSince: Date | null;
+  // Start of the current hold: set only while the last look at the order found that it is not a sale.
+  heldSince: Date | null;
   updatedAt: Date;
   // Version that was read from the repository; 0 until the first save.
   version: number;
@@ -30,6 +32,7 @@ function copy(props: OrderSyncProps): OrderSyncProps {
     couponCodes: [...props.couponCodes],
     receivedAt: new Date(props.receivedAt),
     waitingSince: props.waitingSince && new Date(props.waitingSince),
+    heldSince: props.heldSince && new Date(props.heldSince),
     updatedAt: new Date(props.updatedAt),
   };
 }
@@ -50,6 +53,7 @@ export class OrderSync {
       failureReason: null,
       receivedAt: now,
       waitingSince: null,
+      heldSince: null,
       updatedAt: now,
       version: 0,
     });
@@ -65,6 +69,10 @@ export class OrderSync {
 
   get isFinished(): boolean {
     return !OPEN.includes(this.props.status);
+  }
+
+  get isRetryable(): boolean {
+    return RETRYABLE.includes(this.props.status);
   }
 
   equals(other: OrderSync): boolean {
@@ -93,7 +101,16 @@ export class OrderSync {
 
   // The order is not a sale right now (unpaid, cancelled), so there is no document to wait for.
   hold(now: Date): void {
-    this.change(OPEN, now, { status: "received", waitingSince: null });
+    this.change(OPEN, now, {
+      status: "received",
+      waitingSince: null,
+      heldSince: this.props.heldSince ?? new Date(now),
+    });
+  }
+
+  // The order may have changed since it was held, so what is known about it no longer counts.
+  releaseHold(now: Date): void {
+    this.change(OPEN, now, { heldSince: null });
   }
 
   markSynced(codes: string[], document: { id: string; type: DocumentType }, now: Date): void {
@@ -129,6 +146,8 @@ export class OrderSync {
 
   private change(from: OrderSyncStatus[], now: Date, changes: Partial<OrderSyncProps>): void {
     if (!from.includes(this.props.status)) throw new DomainError("INVALID_TRANSITION");
-    this.props = { ...this.props, ...changes, updatedAt: new Date(now) };
+    // Any new status ends the hold, except the one set by hold() itself.
+    const heldSince = changes.status ? null : this.props.heldSince;
+    this.props = { ...this.props, heldSince, ...changes, updatedAt: new Date(now) };
   }
 }

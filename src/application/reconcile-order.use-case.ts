@@ -24,11 +24,15 @@ export class ReconcileOrder {
       await this.reconcile(sync, orderId, now);
     } catch (error) {
       // A broken business rule will not fix itself; anything else is left for the caller to retry.
-      if (!(error instanceof DomainError)) throw error;
+      if (!(error instanceof DomainError)) {
+        sync.releaseHold(now);
+        // Best effort: a failure to record the attempt must not hide the error that explains it.
+        await this.orderSyncs.save(sync).catch(() => {});
+        throw error;
+      }
       sync.fail(error.code, now);
-    } finally {
-      await this.orderSyncs.save(sync);
     }
+    await this.orderSyncs.save(sync);
     return sync.status;
   }
 

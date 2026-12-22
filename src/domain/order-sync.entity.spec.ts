@@ -19,6 +19,7 @@ const stored = (status: OrderSyncStatus): OrderSyncProps => ({
   failureReason: status === "failed" ? "MULTIPLE_DOCUMENTS" : null,
   receivedAt: new Date(start),
   waitingSince: status === "waiting_document" ? new Date(start) : null,
+  heldSince: null,
   updatedAt: new Date(start),
   version: 3,
 });
@@ -30,6 +31,7 @@ const transitions: [string, (order: OrderSync) => void][] = [
   ["markSynced", (order) => order.markSynced(codes, document, later(100))],
   ["fail", (order) => order.fail("ORDER_NOT_FOUND", later(100))],
   ["hold", (order) => order.hold(later(100))],
+  ["releaseHold", (order) => order.releaseHold(later(100))],
   ["registerAttempt", (order) => order.registerAttempt(later(100))],
 ];
 const finished: OrderSyncStatus[] = ["synced", "no_coupon", "expired", "failed"];
@@ -47,6 +49,7 @@ describe("OrderSync.receive", () => {
       failureReason: null,
       receivedAt: start,
       waitingSince: null,
+      heldSince: null,
       updatedAt: start,
       version: 0,
     });
@@ -184,6 +187,35 @@ describe("OrderSync expiration", () => {
 
   it.each<OrderSyncStatus>(["received", ...finished])("refuses to expire from %s", (status) => {
     expect(() => orderIn(status).expire(later(100))).toThrow(errorWith("INVALID_TRANSITION"));
+  });
+});
+
+describe("OrderSync hold", () => {
+  it("keeps the start of the hold while it is held again", () => {
+    const order = orderIn("received");
+    order.hold(later(1));
+    order.registerAttempt(later(5));
+    order.hold(later(5));
+
+    expect(order.toProps()).toMatchObject({ status: "received", heldSince: later(1), updatedAt: later(5) });
+  });
+
+  it("starts a new hold after a release", () => {
+    const order = orderIn("received");
+    order.hold(later(1));
+    order.releaseHold(later(80));
+    expect(order.toProps()).toMatchObject({ status: "received", heldSince: null });
+
+    order.hold(later(81));
+    expect(order.toProps().heldSince).toEqual(later(81));
+  });
+
+  it("ends the hold when the order moves on", () => {
+    const order = orderIn("received");
+    order.hold(later(1));
+    order.waitForDocument(codes, later(2));
+
+    expect(order.toProps().heldSince).toBeNull();
   });
 });
 

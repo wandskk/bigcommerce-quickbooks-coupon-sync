@@ -16,6 +16,7 @@ class World {
   notesWritten: string[] = [];
   apiCalls: string[] = [];
   failing: "get" | "find" | "update" | "save" | null = null;
+  duringSave: (() => void) | null = null;
   // Runs once after an execution has read the documents, as a concurrent trigger would.
   duringFind: (() => Promise<void>) | null = null;
 
@@ -31,6 +32,7 @@ class World {
         return props ? OrderSync.restore(props) : null;
       },
       save: async (sync) => {
+        this.duringSave?.();
         this.call("save");
         const props = sync.toProps();
         if ((this.records.get(props.orderId)?.version ?? 0) !== props.version) throw new DomainError("SAVE_CONFLICT");
@@ -206,6 +208,25 @@ describe("ReconcileOrder", () => {
     expect(world.record).toMatchObject({ status: "received", attempts: 1 });
   });
 
+  it("releases a held order when the run fails, so it is tried again", async () => {
+    world.order = { id: 101, statusId: 0, couponCodes: ["SAVE10"] };
+    await world.run();
+    expect(world.record?.heldSince).toEqual(start);
+    world.failing = "get";
+
+    await expect(world.run()).rejects.toThrow("NETWORK_DOWN");
+    expect(world.record).toMatchObject({ status: "received", heldSince: null, attempts: 2 });
+  });
+
+  it("keeps the first error when saving the attempt also fails", async () => {
+    world.failing = "get";
+    world.duringSave = () => {
+      throw new Error("DATABASE_DOWN");
+    };
+
+    await expect(world.run()).rejects.toThrow("NETWORK_DOWN");
+  });
+
   it("writes the note only once when run twice", async () => {
     world.documents = [invoice("145")];
 
@@ -244,7 +265,7 @@ describe("ReconcileOrder", () => {
       await world.run();
     };
 
-    await expect(world.run()).rejects.toThrow("SAVE_CONFLICT");
+    await expect(world.run()).rejects.toThrow("STALE_SYNC_TOKEN");
     expect(world.record).toMatchObject({ status: "synced", documentId: "145", attempts: 1 });
     expect(world.notesWritten).toEqual([MARKER]);
   });
