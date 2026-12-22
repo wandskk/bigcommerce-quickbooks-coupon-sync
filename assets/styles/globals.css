@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --background: #f7f8fa;
+  --foreground: #171717;
+  --card: #ffffff;
+  --muted-foreground: #52575f;
+  --accent: #f0f1f3;
+  --border: #d9dce1;
+  --border-strong: #6b7079;
+  --info: #1d4f91;
+  --warning: #7a4b00;
+  --success: #17663a;
+  --caution: #8f3d00;
+  --destructive: #a8151b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121316;
+    --foreground: #ededed;
+    --card: #191b1f;
+    --muted-foreground: #b4bac3;
+    --accent: #22242a;
+    --border: #33363d;
+    --border-strong: #838995;
+    --info: #9cc4ff;
+    --warning: #f2c265;
+    --success: #7fd6a0;
+    --caution: #ffab70;
+    --destructive: #ff9d9a;
+  }
+}
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-info: var(--info);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-caution: var(--caution);
+  --color-destructive: var(--destructive);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--info);
+    outline-offset: 2px;
+  }
+}
+
+@utility wrapper {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6;
+}

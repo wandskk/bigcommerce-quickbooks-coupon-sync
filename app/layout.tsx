@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { APP_CONSTANTS } from "@/lib/constants/app";
-import "./globals.css";
+import "@/assets/styles/globals.css";
 
 export const metadata: Metadata = {
   title: APP_CONSTANTS.name,
