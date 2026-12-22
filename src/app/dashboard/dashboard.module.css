@@ -1,0 +1,178 @@
+.page {
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.page h1 {
+  font-size: 1.5rem;
+}
+
+.notice {
+  border-left: 4px solid var(--border-strong);
+  padding-left: 0.75rem;
+  color: var(--muted);
+}
+
+.message {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem 1rem;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.5rem;
+}
+
+.totals > div {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.totals dd {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.table caption {
+  text-align: left;
+  color: var(--muted);
+  padding-bottom: 0.5rem;
+}
+
+.table th,
+.table td {
+  border-top: 1px solid var(--border);
+  padding: 0.625rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+/* The mark before each label tells the statuses apart without relying on colour. */
+.status {
+  font-weight: 600;
+}
+
+.status::before {
+  display: inline-block;
+  width: 1.25em;
+}
+
+.received {
+  color: var(--status-received);
+}
+
+.received::before {
+  content: "○" / "";
+}
+
+.waiting_document {
+  color: var(--status-waiting);
+}
+
+.waiting_document::before {
+  content: "◐" / "";
+}
+
+.synced {
+  color: var(--status-synced);
+}
+
+.synced::before {
+  content: "✓" / "";
+}
+
+.no_coupon {
+  color: var(--muted);
+}
+
+.no_coupon::before {
+  content: "–" / "";
+}
+
+.expired {
+  color: var(--status-expired);
+}
+
+.expired::before {
+  content: "!" / "";
+}
+
+.failed {
+  color: var(--status-failed);
+}
+
+.failed::before {
+  content: "✕" / "";
+}
+
+.button {
+  font: inherit;
+  white-space: nowrap;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--hover);
+}
+
+@media (max-width: 720px) {
+  .table,
+  .table tbody,
+  .table caption,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    padding: 0.25rem 0.75rem;
+  }
+
+  .table tbody th,
+  .table tbody td {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.5rem;
+    border: 0;
+    padding: 0.25rem 0;
+    overflow-wrap: anywhere;
+  }
+
+  .table tbody th::before,
+  .table tbody td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .table td > form {
+    justify-self: start;
+  }
+}
