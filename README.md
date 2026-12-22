@@ -47,7 +47,7 @@ flowchart LR
 
 ## Decisions
 
-- **One use case.** The webhook, the sweep and the manual retry all run [`ReconcileOrder`](src/application/reconcile-order.use-case.ts). There is one set of rules to test.
+- **One use case.** The webhook, the sweep and the manual retry all run [`ReconcileOrder`](lib/services/order/reconcileOrder.ts). There is one set of rules to test.
 - **Safe to repeat.** BigCommerce can send the same event more than once. The order id is the key in the database, the note is written only if it does not already have the right codes, and QuickBooks rejects an update based on an old version of the document.
 - **Partial update.** Only the note is sent to QuickBooks, never the whole invoice.
 - **Doubt goes to a person.** Two documents with the same number, or a closed accounting period, become a failure with a reason instead of a guess.

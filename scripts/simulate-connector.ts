@@ -2,20 +2,20 @@
 // connector would create, with the discount total and without the coupon code.
 // Usage: npx tsx --env-file-if-exists=.env.local scripts/simulate-connector.ts <order id>
 import { z } from "zod";
-import { bigCommerceRequest } from "../src/infra/bigcommerce/bigcommerce-api";
-import { PgDatabase } from "../src/infra/db/database";
-import { QboConnectionStore } from "../src/infra/db/qbo-connection.store";
-import { readEnv } from "../src/infra/env";
-import { AccessTokenProvider } from "../src/infra/quickbooks/access-token.provider";
+import { bigCommerceRequest } from "@/lib/services/bigcommerce/api";
+import { PgDatabase } from "@/db/database";
+import { QboConnectionStore } from "@/lib/services/quickbooks/connectionStore";
+import { readEnv } from "@/lib/validators/env";
+import { AccessTokenProvider } from "@/lib/services/quickbooks/accessToken";
 import {
   assertSandbox,
   buildConnectorInvoice,
   orderLinesSchema,
   orderTotalsSchema,
-} from "../src/infra/quickbooks/connector-invoice";
-import { QuickBooksOAuthClient } from "../src/infra/quickbooks/oauth-client";
-import { QuickBooksClient } from "../src/infra/quickbooks/quickbooks-client";
-import { documentNumber, QuickBooksSalesDocuments } from "../src/infra/quickbooks/quickbooks-sales-documents";
+} from "@/lib/services/quickbooks/connectorInvoice";
+import { QuickBooksOAuthClient } from "@/lib/services/quickbooks/oauthClient";
+import { QuickBooksClient } from "@/lib/services/quickbooks/client";
+import { documentNumber, QuickBooksSalesDocuments } from "@/lib/services/quickbooks/salesDocuments";
 
 // The largest page the products endpoint returns; demo orders are far below it.
 const MAX_LINES = 250;
