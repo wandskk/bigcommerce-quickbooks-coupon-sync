@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { SalesDocument } from "@/lib/types/order.types";
 import { DomainError } from "@/lib/services/order/domainError";
-import { fakeFetch } from "@/infra/bigcommerce/fake-fetch.spec-helper";
+import { fakeFetch } from "@/tests/helpers/fakeFetch";
 import { QuickBooksClient } from "@/lib/services/quickbooks/client";
 import { QuickBooksSalesDocuments } from "@/lib/services/quickbooks/salesDocuments";
 

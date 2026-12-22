@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { PostgresOrderSyncRepository } from "@/lib/services/order/orderSyncRepository";
-import { createTestDatabase, type TestDatabase } from "@/infra/db/test-database";
-import { POST } from "./route";
+import { createTestDatabase, type TestDatabase } from "@/tests/helpers/testDatabase";
+import { POST } from "@/app/api/webhooks/bigcommerce/route";
 
 const app = vi.hoisted(() => ({
   orderSyncs: null as unknown,

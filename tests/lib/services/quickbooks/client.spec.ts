@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { fakeFetch } from "@/infra/bigcommerce/fake-fetch.spec-helper";
+import { fakeFetch } from "@/tests/helpers/fakeFetch";
 import { QuickBooksClient } from "@/lib/services/quickbooks/client";
 
 const schema = z.object({ ok: z.boolean() });

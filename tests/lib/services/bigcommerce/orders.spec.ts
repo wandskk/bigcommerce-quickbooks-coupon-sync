@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BigCommerceError } from "@/lib/services/bigcommerce/api";
 import { BigCommerceOrders } from "@/lib/services/bigcommerce/orders";
-import { fakeFetch } from "./fake-fetch.spec-helper";
+import { fakeFetch } from "@/tests/helpers/fakeFetch";
 
 const ORDER = { id: 120, status_id: 11 };
 const BASE = "https://api.bigcommerce.com/stores/abc123/v2/orders/120";

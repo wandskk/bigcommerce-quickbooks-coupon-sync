@@ -2,7 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { ReconcileOrder } from "@/lib/services/order/reconcileOrder";
 import { OrderSync, type OrderSyncProps } from "@/lib/services/order/orderSync";
 import { PostgresOrderSyncRepository } from "@/lib/services/order/orderSyncRepository";
-import { createTestDatabase, type TestDatabase } from "./test-database";
+import { createTestDatabase, type TestDatabase } from "@/tests/helpers/testDatabase";
 
 const HOUR = 60 * 60 * 1000;
 const now = new Date("2026-01-10T12:00:00.000Z");

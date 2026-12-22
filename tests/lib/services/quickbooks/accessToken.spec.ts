@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { DomainError } from "@/lib/services/order/domainError";
 import { QboConnectionStore, type QboTokens } from "@/lib/services/quickbooks/connectionStore";
-import { createTestDatabase, type TestDatabase } from "@/infra/db/test-database";
+import { createTestDatabase, type TestDatabase } from "@/tests/helpers/testDatabase";
 import { AccessTokenProvider } from "@/lib/services/quickbooks/accessToken";
 import { QuickBooksError } from "@/lib/services/quickbooks/quickbooksError";
 

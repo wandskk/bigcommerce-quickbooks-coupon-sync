@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fakeFetch } from "@/infra/bigcommerce/fake-fetch.spec-helper";
+import { fakeFetch } from "@/tests/helpers/fakeFetch";
 import { QuickBooksOAuthClient } from "@/lib/services/quickbooks/oauthClient";
 
 const NOW = new Date("2026-01-10T12:00:00.000Z");

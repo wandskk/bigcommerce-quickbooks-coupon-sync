@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OrderSync } from "@/lib/services/order/orderSync";
-import { GET } from "./route";
+import { GET } from "@/app/api/cron/sweep/route";
 
 const app = vi.hoisted(() => ({
   pending: [] as number[],

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OrderSync } from "@/lib/services/order/orderSync";
-import { tryNow } from "./actions";
+import { tryNow } from "@/app/admin/actions";
 
 const mocks = vi.hoisted(() => ({
   headers: vi.fn<() => Promise<Headers>>(),

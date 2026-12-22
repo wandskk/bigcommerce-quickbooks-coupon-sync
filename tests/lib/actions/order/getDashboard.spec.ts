@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { OrderSync } from "@/lib/services/order/orderSync";
-import { loadDashboard } from "./load-dashboard";
+import { loadDashboard } from "@/app/dashboard/load-dashboard";
 
 const listRecent = vi.fn();
 vi.mock("@/lib/services/container", () => ({ getOrderSyncs: () => ({ listRecent }) }));
