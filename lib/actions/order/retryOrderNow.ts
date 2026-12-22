@@ -2,11 +2,11 @@
 
 import { refresh } from "next/cache";
 import { headers } from "next/headers";
-import { retryOrder } from "@/lib/services/order/retryOrder";
 import { isAdmin } from "@/lib/helpers/admin.helpers";
 import { clock, getOrderSyncs, getReconcileOrder } from "@/lib/services/container";
+import { retryOrder } from "@/lib/services/order/retryOrder";
 
-export async function tryNow(data: FormData): Promise<void> {
+export async function retryOrderNow(data: FormData): Promise<void> {
   if (!isAdmin(await headers())) throw new Error("UNAUTHORIZED");
 
   const orderId = Number(data.get("orderId"));

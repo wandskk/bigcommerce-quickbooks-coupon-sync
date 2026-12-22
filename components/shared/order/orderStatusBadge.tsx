@@ -1,5 +1,5 @@
 import { Badge, type BadgeVariant } from "@/components/ui/badge";
-import type { OrderSyncStatus } from "@/lib/services/order/orderSync";
+import type { OrderSyncStatus } from "@/lib/types/order.types";
 
 interface OrderStatusBadgeProps {
   status: OrderSyncStatus;

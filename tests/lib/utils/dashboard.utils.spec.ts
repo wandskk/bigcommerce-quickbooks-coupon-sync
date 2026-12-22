@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { OrderSync, type OrderSyncProps, type OrderSyncStatus } from "@/lib/services/order/orderSync";
+import { OrderSync } from "@/lib/services/order/orderSync";
+import type { OrderSyncProps, OrderSyncStatus } from "@/lib/types/order.types";
 import { buildDashboard } from "@/lib/utils/dashboard.utils";
 
 const now = new Date("2026-01-10T12:34:56.000Z");
@@ -29,7 +30,7 @@ describe("buildDashboard", () => {
       updatedAt: "2026-01-10 12:34 UTC",
       updatedAtIso: "2026-01-10T12:34:56.000Z",
       reason: null,
-      canTry: false,
+      canRetry: false,
     });
   });
 
@@ -40,8 +41,8 @@ describe("buildDashboard", () => {
     ["no_coupon", "No coupon", false],
     ["expired", "Expired", true],
     ["failed", "Failed", true],
-  ])("labels %s as %s", (status, label, canTry) => {
-    expect(rowOf({ status })).toMatchObject({ statusLabel: label, canTry });
+  ])("labels %s as %s", (status, label, canRetry) => {
+    expect(rowOf({ status })).toMatchObject({ statusLabel: label, canRetry });
   });
 
   it.each([

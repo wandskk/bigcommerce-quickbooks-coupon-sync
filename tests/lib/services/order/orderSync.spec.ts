@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DomainError } from "@/lib/services/order/domainError";
-import { OrderSync, type OrderSyncProps, type OrderSyncStatus } from "@/lib/services/order/orderSync";
+import { OrderSync } from "@/lib/services/order/orderSync";
+import type { OrderSyncProps, OrderSyncStatus } from "@/lib/types/order.types";
 
 const errorWith = (code: string) => expect.objectContaining({ code });
 const HOUR = 60 * 60 * 1000;
@@ -77,11 +78,6 @@ describe("OrderSync.restore and toProps", () => {
     copy.updatedAt.setTime(0);
 
     expect(order.toProps()).toEqual(stored("received"));
-  });
-
-  it("compares orders by id", () => {
-    expect(orderIn("received").equals(orderIn("synced"))).toBe(true);
-    expect(orderIn("received").equals(OrderSync.receive({ orderId: 102, now: start }))).toBe(false);
   });
 });
 

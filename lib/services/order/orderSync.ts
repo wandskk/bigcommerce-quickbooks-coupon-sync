@@ -1,28 +1,8 @@
+import { ORDER_CONSTANTS } from "@/lib/constants/order";
+import type { DocumentType, OrderSyncProps, OrderSyncStatus } from "@/lib/types/order.types";
 import { DomainError } from "./domainError";
 
-const EXPIRES_AFTER_MS = 72 * 60 * 60 * 1000;
-
-export type OrderSyncStatus = "received" | "no_coupon" | "waiting_document" | "synced" | "expired" | "failed";
-export type DocumentType = "Invoice" | "SalesReceipt";
-
-export interface OrderSyncProps {
-  orderId: number;
-  status: OrderSyncStatus;
-  couponCodes: string[];
-  documentId: string | null;
-  documentType: DocumentType | null;
-  attempts: number;
-  failureReason: string | null;
-  receivedAt: Date;
-  // Start of the current wait for a document, which can be days after the first event.
-  waitingSince: Date | null;
-  // Start of the current hold: set only while the last look at the order found that it is not a sale.
-  heldSince: Date | null;
-  updatedAt: Date;
-  // Version that was read from the repository; 0 until the first save.
-  version: number;
-}
-
+const EXPIRES_AFTER_MS = ORDER_CONSTANTS.waitLimitHours * 60 * 60 * 1000;
 const OPEN: OrderSyncStatus[] = ["received", "waiting_document"];
 const RETRYABLE: OrderSyncStatus[] = ["expired", "failed"];
 
@@ -73,10 +53,6 @@ export class OrderSync {
 
   get isRetryable(): boolean {
     return RETRYABLE.includes(this.props.status);
-  }
-
-  equals(other: OrderSync): boolean {
-    return this.props.orderId === other.props.orderId;
   }
 
   toProps(): OrderSyncProps {

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { retryOrderNow } from "@/lib/actions/order/retryOrderNow";
 import { OrderSync } from "@/lib/services/order/orderSync";
-import { tryNow } from "@/lib/actions/order/tryNow";
 
 const mocks = vi.hoisted(() => ({
   headers: vi.fn<() => Promise<Headers>>(),
@@ -33,11 +33,11 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllEnvs());
 
-describe("tryNow", () => {
+describe("retryOrderNow", () => {
   it("refuses a request without the admin password and touches nothing", async () => {
     mocks.headers.mockResolvedValue(new Headers());
 
-    await expect(tryNow(form("101"))).rejects.toThrow("UNAUTHORIZED");
+    await expect(retryOrderNow(form("101"))).rejects.toThrow("UNAUTHORIZED");
 
     expect(mocks.findByOrderId).not.toHaveBeenCalled();
     expect(mocks.execute).not.toHaveBeenCalled();
@@ -46,7 +46,7 @@ describe("tryNow", () => {
   it("reconciles the order and refreshes the page", async () => {
     mocks.headers.mockResolvedValue(admin);
 
-    await tryNow(form("101"));
+    await retryOrderNow(form("101"));
 
     expect(mocks.execute).toHaveBeenCalledWith({ orderId: 101 });
     expect(mocks.refresh).toHaveBeenCalled();
@@ -55,7 +55,7 @@ describe("tryNow", () => {
   it.each(["", "abc", "-1", "1.5"])("ignores the order id %j", async (orderId) => {
     mocks.headers.mockResolvedValue(admin);
 
-    await tryNow(form(orderId));
+    await retryOrderNow(form(orderId));
 
     expect(mocks.execute).not.toHaveBeenCalled();
   });

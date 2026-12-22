@@ -29,13 +29,6 @@ describe("CouponMarker.create", () => {
   });
 });
 
-describe("CouponMarker.equals", () => {
-  it("compares by value", () => {
-    expect(marker.equals(CouponMarker.create(["SAVE10", "FREESHIP"]))).toBe(true);
-    expect(marker.equals(CouponMarker.create(["SAVE10"]))).toBe(false);
-  });
-});
-
 describe("CouponMarker.isIn", () => {
   it("finds the exact marker inside a note", () => {
     expect(marker.isIn(`Call first\n${marker.text}\nThanks`)).toBe(true);

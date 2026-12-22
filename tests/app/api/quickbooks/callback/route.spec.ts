@@ -1,10 +1,10 @@
 import { NextRequest } from "next/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { createTestDatabase, type TestDatabase } from "@/tests/helpers/testDatabase";
+import { GET } from "@/app/api/quickbooks/callback/route";
 import { QboConnectionStore } from "@/lib/services/quickbooks/connectionStore";
 import { signState, STATE_COOKIE } from "@/lib/services/quickbooks/oauthState";
 import { QuickBooksError } from "@/lib/services/quickbooks/quickbooksError";
-import { GET } from "@/app/api/quickbooks/callback/route";
+import { createTestDatabase, type TestDatabase } from "@/tests/helpers/testDatabase";
 
 const app = vi.hoisted(() => ({
   connections: null as unknown,

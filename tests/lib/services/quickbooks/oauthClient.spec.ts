@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { fakeFetch } from "@/tests/helpers/fakeFetch";
 import { QuickBooksOAuthClient } from "@/lib/services/quickbooks/oauthClient";
+import { fakeFetch } from "@/tests/helpers/fakeFetch";
 
 const NOW = new Date("2026-01-10T12:00:00.000Z");
 const TOKEN_URL = "https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer";

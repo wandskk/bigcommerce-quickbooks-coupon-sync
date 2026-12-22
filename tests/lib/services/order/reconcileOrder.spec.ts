@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { DomainError } from "@/lib/services/order/domainError";
-import { OrderSync, type OrderSyncProps, type OrderSyncStatus } from "@/lib/services/order/orderSync";
-import type { SalesDocument, StoreOrder } from "@/lib/types/order.types";
+import { OrderSync } from "@/lib/services/order/orderSync";
 import { ReconcileOrder } from "@/lib/services/order/reconcileOrder";
+import type { OrderSyncProps, OrderSyncStatus } from "@/lib/types/order.types";
+import type { SalesDocument, StoreOrder } from "@/lib/types/order.types";
 
 const HOUR = 60 * 60 * 1000;
 const start = new Date("2026-01-10T12:00:00.000Z");
@@ -79,7 +80,6 @@ const invoice = (id: string, note: string | null = null): SalesDocument => ({
   id,
   type: "Invoice",
   syncToken: "0",
-  number: `BC-101-${id}`,
   note,
 });
 

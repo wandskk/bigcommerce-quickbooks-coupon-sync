@@ -14,7 +14,7 @@ const row: DashboardRow = {
   updatedAt: "2026-12-22 08:20 UTC",
   updatedAtIso: "2026-12-22T08:20:00.000Z",
   reason: null,
-  canTry: true,
+  canRetry: true,
 };
 
 const render = (rows: DashboardRow[], retry?: RetryAction) =>
@@ -29,7 +29,7 @@ describe("OrderTable", () => {
   });
 
   it("names the order in the button of each row that can be tried", () => {
-    const html = render([row, { ...row, orderId: 102, canTry: false }], async () => {});
+    const html = render([row, { ...row, orderId: 102, canRetry: false }], async () => {});
 
     expect(html).toContain('aria-label="Try order 101 now"');
     expect(html).not.toContain("Try order 102 now");
@@ -38,7 +38,7 @@ describe("OrderTable", () => {
   it("keeps the row header and the column names used on small screens", () => {
     const html = render([row]);
 
-    expect(html).toMatch(/<th scope="row" data-label="Order"[^>]*>101<\/th>/);
+    expect(html).toMatch(/<th role="rowheader" scope="row" data-label="Order"[^>]*>101<\/th>/);
     expect(html).toContain('data-label="Coupons"');
   });
 

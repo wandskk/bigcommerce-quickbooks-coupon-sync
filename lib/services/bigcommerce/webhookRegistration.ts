@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { bigCommerceRequest, type BigCommerceConfig } from "./api";
 import { ORDER_SCOPES } from "@/lib/validators/webhook";
+import { bigCommerceRequest, type BigCommerceConfig } from "./api";
 import { SECRET_HEADER } from "./webhookVerifier";
 
 const WEBHOOK_PATH = "/api/webhooks/bigcommerce";

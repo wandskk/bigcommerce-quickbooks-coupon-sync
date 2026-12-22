@@ -1,7 +1,9 @@
-import type { OrderSyncRepository } from "@/lib/types/order.types";
-import { DomainError } from "./domainError";
-import { OrderSync, type DocumentType, type OrderSyncStatus } from "./orderSync";
 import type { Database, Row } from "@/db/database";
+import { ORDER_CONSTANTS } from "@/lib/constants/order";
+import type { OrderSyncRepository } from "@/lib/types/order.types";
+import type { DocumentType, OrderSyncStatus } from "@/lib/types/order.types";
+import { DomainError } from "./domainError";
+import { OrderSync } from "./orderSync";
 
 const DEFAULT_PENDING_LIMIT = 100;
 
@@ -89,13 +91,13 @@ export class PostgresOrderSyncRepository implements OrderSyncRepository {
     return this.select("ORDER BY status IN ('failed', 'expired') DESC, updated_at DESC LIMIT $1", [limit]);
   }
 
-  // An order held for 72 hours, such as an abandoned checkout, is left out until its next event.
+  // An order held for the whole wait limit, such as an abandoned checkout, is left out until its next event.
   listPending(now: Date, limit = DEFAULT_PENDING_LIMIT): Promise<OrderSync[]> {
     return this.select(
       `WHERE status = 'waiting_document'
-          OR (status = 'received' AND (held_since IS NULL OR held_since > $1::timestamptz - interval '72 hours'))
+          OR (status = 'received' AND (held_since IS NULL OR held_since > $1::timestamptz - make_interval(hours => $3)))
        ORDER BY updated_at LIMIT $2`,
-      [now, limit],
+      [now, limit, ORDER_CONSTANTS.waitLimitHours],
     );
   }
 
