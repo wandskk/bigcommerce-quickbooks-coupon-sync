@@ -18,7 +18,7 @@ function OrderRow({ row, retry }: { row: DashboardRow; retry?: RetryAction }) {
       <td data-label="Last update">
         <time dateTime={row.updatedAtIso}>{row.updatedAt}</time>
       </td>
-      <td data-label="Failure reason">{row.reason ?? "-"}</td>
+      <td data-label="Reason">{row.reason ?? "-"}</td>
       {retry && (
         <td data-label="Action">
           {row.canTry && (
@@ -69,7 +69,7 @@ export function OrdersView({ dashboard, retry }: { dashboard: Dashboard | null; 
             <th scope="col">Attempts</th>
             <th scope="col">Document</th>
             <th scope="col">Last update</th>
-            <th scope="col">Failure reason</th>
+            <th scope="col">Reason</th>
             {retry && <th scope="col">Action</th>}
           </tr>
         </thead>

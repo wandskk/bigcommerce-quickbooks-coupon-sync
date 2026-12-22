@@ -1,4 +1,4 @@
-import type { DocumentType, OrderSync, OrderSyncStatus } from "../../domain/order-sync.entity";
+import type { DocumentType, OrderSync, OrderSyncProps, OrderSyncStatus } from "../../domain/order-sync.entity";
 
 export const DASHBOARD_LIMIT = 100;
 
@@ -44,7 +44,8 @@ export interface Dashboard {
   totals: { status: OrderSyncStatus; label: string; count: number }[];
 }
 
-function reasonFor(status: OrderSyncStatus, failureReason: string | null): string | null {
+function reasonFor({ status, failureReason, heldSince }: OrderSyncProps): string | null {
+  if (heldSince) return "On hold: incomplete, cancelled or declined in the store.";
   if (status === "expired") return "No sales document appeared within 72 hours.";
   if (!failureReason) return null;
   // Some reasons end with the code of the service, as in "REASON:6000".
@@ -63,7 +64,7 @@ function toRow(sync: OrderSync): DashboardRow {
     document: props.documentType && `${DOCUMENT_LABELS[props.documentType]}, id ${props.documentId}`,
     updatedAt: `${updatedAtIso.slice(0, 10)} ${updatedAtIso.slice(11, 16)} UTC`,
     updatedAtIso,
-    reason: reasonFor(props.status, props.failureReason),
+    reason: reasonFor(props),
     canTry: !sync.isFinished || sync.isRetryable,
   };
 }

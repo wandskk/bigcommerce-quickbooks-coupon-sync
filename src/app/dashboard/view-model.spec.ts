@@ -56,6 +56,11 @@ describe("buildDashboard", () => {
     expect(rowOf({ status: "failed", failureReason }).reason).toBe(words);
   });
 
+  it("says why a received order is on hold", () => {
+    expect(rowOf({ heldSince: now }).reason).toBe("On hold: incomplete, cancelled or declined in the store.");
+    expect(rowOf({}).reason).toBeNull();
+  });
+
   it("says why an order expired", () => {
     expect(rowOf({ status: "expired" }).reason).toBe("No sales document appeared within 72 hours.");
   });
