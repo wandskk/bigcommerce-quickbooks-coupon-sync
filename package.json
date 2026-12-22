@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Writes BigCommerce coupon codes on the matching QuickBooks Online documents",
+  "license": "MIT",
   "engines": {
     "node": "^22.13.0 || >=24"
   },

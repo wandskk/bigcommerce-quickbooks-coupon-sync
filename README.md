@@ -108,3 +108,7 @@ curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/swee
 ## Stack
 
 Next.js, TypeScript, Postgres, Zod and Vitest, hosted on Vercel.
+
+## License
+
+[MIT](LICENSE)
