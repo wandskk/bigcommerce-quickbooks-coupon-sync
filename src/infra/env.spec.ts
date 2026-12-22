@@ -26,10 +26,12 @@ describe("readEnv", () => {
     expect(readEnv(name)).toHaveLength(16);
   });
 
-  it("defaults the document number prefix when it is empty", () => {
-    vi.stubEnv("QBO_DOC_NUMBER_PREFIX", "");
-
+  it("defaults the document number prefix only when it is not set", () => {
+    vi.stubEnv("QBO_DOC_NUMBER_PREFIX", undefined);
     expect(readEnv("QBO_DOC_NUMBER_PREFIX")).toBe("BC-");
+
+    vi.stubEnv("QBO_DOC_NUMBER_PREFIX", "");
+    expect(readEnv("QBO_DOC_NUMBER_PREFIX")).toBe("");
   });
 
   it("accepts only the two QuickBooks environments", () => {

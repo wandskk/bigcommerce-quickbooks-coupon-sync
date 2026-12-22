@@ -14,6 +14,7 @@ const variables = z.object({
   QBO_CLIENT_SECRET: required,
   QBO_REDIRECT_URI: z.url(),
   QBO_ENVIRONMENT: z.enum(["sandbox", "production"]),
+  // May be empty, for a connector that numbers documents with the bare order id.
   QBO_DOC_NUMBER_PREFIX: z.string().default("BC-"),
   TOKEN_ENCRYPTION_KEY: z
     .base64()
@@ -37,7 +38,7 @@ type Env = z.infer<typeof variables>;
 
 // One variable at a time, on use: a build or a script must not require the ones it never reads.
 export function readEnv<Name extends keyof Env>(name: Name): Env[Name] {
-  const parsed = variables.shape[name].safeParse(process.env[name] || undefined);
+  const parsed = variables.shape[name].safeParse(process.env[name]);
   if (!parsed.success) throw new InvalidEnvError(name);
   return parsed.data as Env[Name];
 }
